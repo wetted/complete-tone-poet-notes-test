@@ -92,9 +92,10 @@ links between them are gone — the TOC still lists all four).<br />
 from anywhere on the page — with a “↑ Top” row and quick actions for
 print, dark mode, and emailing the author.<br />
 </li>
-<li>The email button now pre-populates the message body with the URL of
-the page you’re reading, with a note asking you to leave it in — it
-tells the author which version you’re viewing.<br />
+<li>The email button now opens your mail app with the page’s URL pinned
+below a divider — write your message above it and leave the URL in
+place; it tells the author which version of the page you’re
+reading.<br />
 </li>
 </ul>
 </details>
@@ -2020,23 +2021,24 @@ year</a></li>
       }
     })();
 
-    // Email links: pre-populate the body with the URL the reader is
-    // actually using — the live site, a test site, or a local review
-    // copy — plus a note asking them to leave it in, so if a prototype
-    // URL ever escapes to the wild, the sender's mail tells us which
-    // build they saw. The handler rebuilds the href from the original
-    // attribute on every click (repeated clicks never stack bodies);
-    // without JS the plain mailto still works — subject only, no URL.
+    // Email links: pre-populate the body support-message style — a
+    // "write above / don't delete below" divider with the URL the
+    // reader is actually using (live site, test site, or local review
+    // copy) pinned below it, so if a prototype URL ever escapes to
+    // the wild, the sender's mail tells us which build they saw. The
+    // handler rebuilds the href from the original attribute on every
+    // click (repeated clicks never stack bodies); without JS the
+    // plain mailto still works — subject only, no URL.
     (function () {
-      var note =
-        "Please leave this URL in your message — it tells me which " +
-        "version of the page you’re using.";
       var links = document.querySelectorAll('a[href^="mailto:"]');
       links.forEach(function (a) {
         var base = a.getAttribute("href");
         a.addEventListener("click", function () {
           var body =
-            window.location.href + "\r\n\r\n(" + note + ")\r\n\r\n";
+            "--- Please write your message above. Don't delete " +
+            "anything below ---\r\n\r\n" +
+            window.location.href +
+            "\r\n";
           a.setAttribute(
             "href",
             base +
