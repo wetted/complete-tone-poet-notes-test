@@ -750,22 +750,26 @@ body > details.collapsible.plain-list > ul > li::before {
   }
 }
 
-/* Heading-font toggles. The body-child group covers the release notes
-   and the four catalog categories; the eight appendix sections are
-   excluded — their descriptions stay plain prose (the maintainer's
-   call, 27 Dec 2026). The label rows (Non Blue Note label titles) and
-   the author rows (Additional Liner Notes) used to be top-level too —
-   each stands in for what was an h3 subheading — but the appendix-section
-   folds moved them inside
-   their appendix <details>, so the nested direct-child selector keeps
-   their look. The Round Trip toggles sit inside <li> in both groups,
-   so neither selector touches them. */
+/* Heading-font toggles. The heading-led folds keep the heading look:
+   the release notes ("Release notes for this edition") and the 2027
+   schedule fold ("Here's what's on tap..."). The description-led
+   top-level folds stay plain prose — the four catalog categories (the
+   maintainer's call, 28 Dec 2026: the bold heading-font look on their
+   descriptions was an accident he grew to prefer on 27 Dec, then went
+   plain) and the eight appendix sections (27 Dec). The label rows
+   (Non Blue Note label titles) and the author rows (Additional Liner
+   Notes) used to be top-level too — each stands in for what was an h3
+   subheading — but the appendix-section folds moved them inside their
+   appendix <details>, so the nested direct-child selector keeps their
+   look. The Round Trip toggles sit inside <li> in both groups, so
+   neither selector touches them. */
 body > details.collapsible,
 details.collapsible > details.collapsible {
   margin: 0.6em 0;
 }
 
-body > details.collapsible:not(.appendix-section) > summary,
+body > details.collapsible.release-notes > summary,
+body > details.collapsible.plain-list > summary,
 details.collapsible > details.collapsible > summary {
   font-family: var(--font-heading);
   font-weight: 700;
