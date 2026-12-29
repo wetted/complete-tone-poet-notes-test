@@ -569,6 +569,15 @@ h4 {
   text-decoration: underline;
 }
 
+/* The inline #TOC section is the print copy: build.sh's post-step
+   copies its list into the menu panel and keeps the section here,
+   hidden on screen (the page body carries no visible TOC — the
+   maintainer's 28 Dec 2026 call) and shown when printing, where it
+   sits: page 1, after the release notes (29 Dec 2026 — the menu is
+   hidden in print, so the printout needs its own TOC). The print
+   look lives in the @media print #TOC rules below. */
+#TOC { display: none; }
+
 /* ---------- Links ----------
    Link text uses --link, the AA-safe darkening of the store blue (4.5:1+
    on both paper and panel backgrounds, light and dark); brand blue stays
@@ -888,6 +897,22 @@ img {
   #toc-menu { display: none; }
   .title-logo { display: none; }
   h2::before { background: #000; }
+  /* The print copy of the TOC: the inline #TOC section (kept by
+     build.sh's post-step, hidden on screen) prints where it sits —
+     page 1, after the release notes. No panel box (print flattens
+     panels); the heading keeps its title look — no section disc, no
+     underline border. */
+  #TOC { display: block; margin: 1.5em 0; }
+  #TOC h2 { margin: 0 0 0.5em; border-bottom: none; font-size: 1.25rem; }
+  #TOC h2::before { content: none; }
+  #TOC ul { list-style: none; margin: 0; padding-left: 0; }
+  #TOC ul ul { padding-left: 1.2em; margin: 0.25em 0 0.4em; }
+  #TOC li { margin: 0.3em 0; }
+  #TOC a { text-decoration: none; }
+  /* The Appendices fold's entries stay plain (no oval bullets — the
+     generic collapsible-list rule would give them one; the panel
+     suppresses it on screen, the print copy needs it here too). */
+  #TOC details.collapsible > ul > li::before { content: none; }
   /* Page breaks at the four stable heading IDs: page 1 = title +
      release notes + TOC, then each major part. Legacy page-break-*
      properties kept for older engines. */

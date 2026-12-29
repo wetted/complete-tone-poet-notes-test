@@ -106,6 +106,41 @@ reading.<br />
 <!-- Next edition: add reader-facing notes here — functional changes readers
 will notice, not build/technical changes. At release, these items are
 copied into release-history.md (newest first), which ships to dist. -->
+<section id="TOC" class="toc">
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#the-tone-poet-catalog">The Tone Poet Catalog</a>
+<ul>
+<li><a href="#special-mention-7">Special Mention (7)</a></li>
+<li><a href="#the-gems-20">The Gems (20)</a></li>
+<li><a href="#essentials-52">Essentials (52)</a></li>
+<li><a href="#everything-else-106">Everything else (106)</a></li>
+</ul></li>
+<li><details class="collapsible"><summary>Appendices</summary>
+<ul>
+<li><a href="#syd-schwartzs-jazz-coffee-annual-guides">Syd Schwartz’s
+<span target="_blank" rel="noopener"><em>Jazz &amp; Coffee</em></span>
+annual guides</a></li>
+<li><a href="#tone-poet-society-exclusives-9">Tone Poet Society
+Exclusives (9)</a></li>
+<li><a href="#special-releases-12">Special Releases (12)</a></li>
+<li><a href="#the-capitol-phono-reels-4">The Capitol Phono Reels
+(4)</a></li>
+<li><a href="#non-blue-note-label-titles-32">Non Blue Note label titles
+(32)</a></li>
+<li><a href="#digitally-recorded-titles-6">Digitally-recorded titles
+(6)</a></li>
+<li><a href="#mono-titles-28">Mono titles (28)</a></li>
+<li><a href="#additional-liner-notes-37">Additional Liner Notes
+(37)</a></li>
+<li><a href="#tone-poet-releases-by-year">Tone Poet Releases by
+year</a></li>
+<li><a href="#errata">Errata</a></li>
+</ul>
+</details></li>
+</ul>
+</section>
 <h2 id="introduction">Introduction</h2>
 <p>The <em><a
 href="https://store.bluenote.com/collections/tone-poet-series"
@@ -1774,9 +1809,10 @@ shipping and too late to change.<br />
   </a>
   <!-- Floating TOC menu: the hamburger button sits top-left, the mirror
        of the top-right button cluster (which stay put). Fully usable
-       without JS — native <details> open/close, the TOC itself (moved
-       out of the page body by build.sh — the inline section is gone;
-       the menu is its only home), and the top row's plain "#" anchor —
+       without JS — native <details> open/close, the TOC itself (build.sh
+       copies its list from the page body's inline section — the section
+       stays, hidden on screen, as the print copy), and the top row's
+       plain "#" anchor —
        so it works in viewers that never run scripts too (the
        maintainer's iPhone Files/Quick Look review path). The script
        only adds polish: .ready reveals the separator and the action
@@ -1790,10 +1826,11 @@ shipping and too late to change.<br />
     <div class="toc-menu-panel">
       <!-- The top row is a plain anchor: with JS it smooth-scrolls to
            the top of the page; without JS the bare "#" jump does the
-           job. build.sh moves the inline #TOC list here from the page
-           body, between it and the separator (the menu is the TOC's
-           only home — insert-toc.lua still generates it, so there is
-           one source of truth); below the separator the action items
+           job. build.sh copies the inline #TOC list here from the page
+           body, between it and the separator (the section stays in the
+           body, hidden on screen, as the print copy — insert-toc.lua
+           still generates it, so there is one source of truth); below
+           the separator the action items
            mirror the three fixed top-right buttons (print, dark-mode
            toggle, email) and are revealed by JS (.ready — they are
            JS-only features). The theme item's label tracks the toggle
@@ -1921,7 +1958,7 @@ year</a></li>
   </script>
   <script>
     // Floating TOC menu: the panel's TOC list and the top row are
-    // plain HTML (build.sh moves the inline TOC in at build time), and
+    // plain HTML (build.sh copies the inline TOC in at build time), and
     // open/close is native <details> — the menu works with JS off, in
     // viewers that never run scripts (iOS Files/Quick Look). The
     // script adds only the polish: .ready reveals the separator and
