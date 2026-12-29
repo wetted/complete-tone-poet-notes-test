@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Complete Tone Poet Catalog Notes</title>
+  <!-- Search & share metadata: a description for search engines, plus the
+       canonical URL and Open Graph / Twitter cards so shared links render
+       with a preview. The URL-dependent tags come from build.sh's
+       PAGES_URL (derived from the dist repo's origin remote), so local
+       review copies still point at the live site; if that variable is ever
+       empty the whole block is skipped. og:image is og-banner.png, the
+       1200x630 banner rendered from templates/og-banner-paper.html;
+       twitter:card is summary_large_image for the big-card format. -->
+  <meta name="description" content="An annotated catalog of every Blue Note Tone Poet Series reissue: listening notes, Gems and Essentials picks, Jazz & Coffee links, by Dean Wette." />
+    <link rel="canonical" href="https://wetted.github.io/complete-tone-poet-notes/" />
+  <meta property="og:type" content="website" />
+  <!-- The two title-carrying meta lines below sit at column 0 on purpose:
+       pandoc wraps template lines containing variables at --columns (72 by
+       default) and a wrap lands inside the content attribute. At column 0
+       they render 71–72 chars — at or under the limit. build.sh fails the
+       build if that ever stops being true. -->
+<meta property="og:title" content="Complete Tone Poet Catalog Notes" />
+  <meta property="og:description" content="An annotated catalog of every Blue Note Tone Poet Series reissue: listening notes, Gems and Essentials picks, Jazz & Coffee links, by Dean Wette." />
+  <meta property="og:url" content="https://wetted.github.io/complete-tone-poet-notes/" />
+  <meta property="og:image" content="https://wetted.github.io/complete-tone-poet-notes/og-banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Complete Tone Poet Catalog Notes" />
+  <meta name="twitter:description" content="An annotated catalog of every Blue Note Tone Poet Series reissue: listening notes, Gems and Essentials picks, Jazz & Coffee links, by Dean Wette." />
+  <meta name="twitter:image" content="https://wetted.github.io/complete-tone-poet-notes/og-banner.png" />
+    <link rel="stylesheet" href="style.css" />
+  <!-- Favicon: the Blue Note mark (wide blue disc) — 32px tab icon + 180px iOS tile -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <!-- Dark-mode toggle: apply a saved choice before first paint so there is
+       no flash. With no saved choice the page follows the OS scheme (the
+       prefers-color-scheme rules in style.css). The button and its wiring
+       live at the end of <body>. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) { /* storage unavailable — follow the system scheme */ }
+    })();
+  </script>
+</head>
+<body>
+<h1
+id="complete-tone-poet-catalog-notes"><?xml version="1.0" encoding="UTF-8"?>
+<svg aria-hidden="true" class="title-logo" id="Blue_Note" width="200" height="65" version="1.1" xmlns="http://www.w3.org/2000/svg">
+<rect id="rect1" x="76.8542" width="117.034" height="33.5782" style="fill:currentColor"/>
+<ellipse id="path1" cx="37.2477" cy="43.6311" rx="37.2479" ry="21.3689" style="fill:currentColor"/>
+<path id="BLUE" d="m79.0235 39.3453h5.91901q1.75749 0 2.616 0.1267 0.86863 0.11834 1.54542 0.5069 0.68678 0.38856 1.14139 1.03898 0.45448 0.64206 0.45448 1.44456 0 0.87008-0.56563 1.59655-0.55553 0.72646-1.51508 1.08974 1.35346 0.32944 2.08071 1.12348 0.72725 0.79414 0.72725 1.86696 0 0.8447-0.47472 1.6472-0.4646 0.79404-1.28277 1.27556-0.80805 0.47306-1.9999 0.58294-0.74748 0.0673-3.60589 0.0846h-5.04027zm2.98979 2.06124v2.86365h1.95956q1.74737 0 2.17163-0.0423 0.76759-0.0759 1.20196-0.43932 0.44437-0.37164 0.44437-0.9714 0-0.57448-0.38379-0.9293-0.37369-0.36318-1.12116-0.43922-0.44449-0.0423-2.55543-0.0423zm0 4.92479v3.31142h2.76761q1.61611 0 2.05036-0.0759 0.66668-0.10132 1.08082-0.48989 0.42414-0.39702 0.42414-1.05599 0-0.55747-0.32311-0.94612-0.32322-0.38857-0.93943-0.56593-0.60598-0.17746-2.64634-0.17746zm11.8724 5.39794v-12.2826h2.9898v10.196h7.434v2.08652zm12.3875-12.384h2.9898v6.70735q0 1.59654 0.1115 2.0696 0.1919 0.7603 0.909 1.2249 0.7273 0.45614 1.9797 0.45614 1.2727 0 1.9191-0.43086 0.6465-0.43922 0.7778-1.07282 0.1313-0.6335 0.1313-2.10344v-6.85087h2.9898v6.50461q0 2.23004-0.2424 3.15088-0.2424 0.92074-0.899 1.55434-0.6464 0.6335-1.7373 1.0137-1.0909 0.37164-2.8484 0.37164-2.1211 0-3.2221-0.40548-1.0908-0.41394-1.7272-1.06436-0.6363-0.65888-0.8383-1.37698-0.293-1.06436-0.293-3.14242zm14.8117 12.384v-12.384h10.9793v2.09498h-7.9895v2.74541h7.434v2.08652h-7.434v3.37054h8.2724v2.08652z" style="fill:currentColor;stroke-width:.525586;stroke:#000000"/>
+  <path id="NOTE" d="m138.607 51.7293v-12.384h2.9089l6.0604 8.27005v-8.27005h2.7777v12.384h-2.9999l-5.9695-8.07576v8.07576zm14.155-6.11594q0-1.89224 0.6768-3.17626 0.505-0.94613 1.3737-1.69787 0.8788-0.75184 1.9191-1.11512 1.3838-0.48998 3.1918-0.48998 3.2726 0 5.2321 1.69796 1.9697 1.69796 1.9697 4.72215 0 2.9988-1.9495 4.69676-1.9494 1.6895-5.2119 1.6895-3.3029 0-5.2523-1.68104-1.9495-1.6895-1.9495-4.6461zm3.0808-0.0846q0 2.10344 1.1615 3.19318 1.1616 1.08128 2.9494 1.08128t2.9291-1.07282q1.1515-1.08128 1.1515-3.23538 0-2.12882-1.1211-3.17626-1.1111-1.04744-2.9595-1.04744t-2.9797 1.06436q-1.1312 1.0559-1.1312 3.19308zm16.8015 6.20045v-10.289h-4.3938v-2.09498h11.7672v2.09498h-4.3837v10.289zm9.1552 0v-12.384h10.9794v2.09498h-7.9896v2.7454h7.4341v2.08652h-7.4341v3.37054h8.2724v2.08653z" style="fill:currentColor;stroke-width:.525586;stroke:#000000"/>
+  <path id="®" d="m196.912 50.7553q0.7454 0 1.4554 0.38482 0.71 0.38092 1.1062 1.09555 0.3962 0.71074 0.3962 1.48426 0 0.76574-0.3923 1.47259-0.3883 0.70673-1.0945 1.09944-0.7021 0.3887-1.471 0.3887-0.7688 0-1.475-0.3887-0.7021-0.39271-1.0944-1.09944-0.3924-0.70685-0.3924-1.47259 0-0.77352 0.3962-1.48426 0.4002-0.71463 1.1103-1.09555 0.71-0.38482 1.4553-0.38482zm0 0.49083q-0.6237 0-1.2161 0.32203-0.5884 0.31803-0.9218 0.91487-0.3335 0.59295-0.3335 1.2369 0 0.64006 0.3256 1.22912 0.3296 0.58506 0.9179 0.91487 0.5885 0.32592 1.2279 0.32592 0.6393 0 1.2278-0.32592 0.5885-0.32981 0.9141-0.91487 0.3255-0.58906 0.3255-1.22912 0-0.64395-0.3334-1.2369-0.3295-0.59684-0.9218-0.91487-0.5924-0.32203-1.2122-0.32203zm-1.2985 4.11129v-3.18853h1.0945q0.5609 0 0.812 0.0905 0.251 0.0862 0.4001 0.30625 0.1491 0.21991 0.1491 0.46727 0 0.34948-0.2511 0.60861-0.2471 0.25925-0.659 0.29059 0.1687 0.0705 0.2707 0.1689 0.1923 0.18846 0.4707 0.63217l0.3884 0.6244h-0.6277l-0.2824-0.50261q-0.3335-0.59295-0.5375-0.74218-0.1412-0.11001-0.4118-0.11001h-0.3021v1.3548zm0.5139-1.79451h0.6238q0.4471 0 0.608-0.13356 0.1647-0.13346 0.1647-0.35337 0-0.14135-0.079-0.25136-0.079-0.11379-0.2196-0.1688-0.1373-0.0547-0.5139-0.0547h-0.5845z" style="fill:currentColor;stroke-width:.2;stroke:#000000"/>
+</svg> Complete Tone Poet Catalog Notes</h1>
+<h3 id="january-2027-185-titles">8 January 2027, 185 titles</h3>
+<p>by Dean Wette, © 2019-2027<br />
+Revision: 28 December 2026<br />
+Please do not redistribute without explicit permission from the
+author.<br />
+The latest release of the PDF version of this webpage is available
+<em><a
+href="https://wetted.github.io/complete-tone-poet-notes/The%20Complete%20Tone%20Poet%20Catalog%20Notes.pdf"
+target="_blank" rel="noopener">here</a></em></p>
+<details class="collapsible release-notes" open><summary>Release notes for this edition</summary>
+<p>These are the user-centric release notes for this edition. The
+complete release notes that include previous revisions are available
+<em><a
+href="https://github.com/wetted/complete-tone-poet-notes/blob/main/release-history.md"
+target="_blank" rel="noopener">here</a></em>.</p>
+<ul>
+<li>Moved Stanley Turrentine, <em>Hustlin’</em> from <em>Everything
+else</em> to <em>Essentials</em>.<br />
+</li>
+<li>The four catalog categories now use bullets instead of numbers — the
+numbers could be misread as a ranking.<br />
+</li>
+<li>The appendix lists use bullets instead of numbers too, and the
+appendix headings drop their letter prefixes (A–J).<br />
+</li>
+<li>Headings and toggle lines now show the item count in parentheses —
+e.g. <em>Special Mention (7)</em>, <em>Pacific Jazz (15)</em>.<br />
+</li>
+<li>Tighter spacing between the four catalog categories (the “↑ Top”
+links between them are gone — the TOC still lists all four).<br />
+</li>
+<li>A new floating menu button (top left) opens the table of contents
+from anywhere on the page — with a “↑ Top” row and quick actions for
+print, dark mode, and emailing the author.<br />
+</li>
+<li>The email button now pre-populates the message body with the URL of
+the page you’re reading, with a note asking you to leave it in — it
+tells the author which version you’re viewing.<br />
+</li>
+</ul>
+</details>
+<!-- Next edition: add reader-facing notes here — functional changes readers
+will notice, not build/technical changes. At release, these items are
+copied into release-history.md (newest first), which ships to dist. -->
+<section id="TOC" class="toc">
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#the-tone-poet-catalog">The Tone Poet Catalog</a>
+<ul>
+<li><a href="#special-mention-7">Special Mention (7)</a></li>
+<li><a href="#the-gems-20">The Gems (20)</a></li>
+<li><a href="#essentials-52">Essentials (52)</a></li>
+<li><a href="#everything-else-106">Everything else (106)</a></li>
+</ul></li>
+<li><details class="collapsible"><summary>Appendices</summary>
+<ul>
+<li><a
+href="#syd-schwartzs-jazz-coffee-annual-guides-to-the-new-tone-poet-releases">Syd
+Schwartz’s <span target="_blank" rel="noopener"><em>Jazz &amp;
+Coffee</em></span> annual guides to the new Tone Poet releases</a></li>
+<li><a href="#tone-poet-society-exclusives-9">Tone Poet Society
+Exclusives (9)</a></li>
+<li><a href="#special-releases-12">Special Releases (12)</a></li>
+<li><a href="#the-capitol-phono-reels-4">The Capitol Phono Reels
+(4)</a></li>
+<li><a href="#non-blue-note-label-titles-32">Non Blue Note label titles
+(32)</a></li>
+<li><a href="#digitally-recorded-titles-6">Digitally-recorded titles
+(6)</a></li>
+<li><a href="#mono-titles-28">Mono titles (28)</a></li>
+<li><a href="#additional-liner-notes-37">Additional Liner Notes
+(37)</a></li>
+<li><a href="#tone-poet-releases-by-year">Tone Poet Releases by
+year</a></li>
+<li><a href="#errata">Errata</a></li>
+</ul>
+</details></li>
+</ul>
+</section>
+<h2 id="introduction">Introduction</h2>
+<p>The <em><a
+href="https://store.bluenote.com/collections/tone-poet-series"
+target="_blank" rel="noopener">Tone Poet Vinyl Series</a></em> -
+produced by Joe Harley, remastered by Kevin Gray, Cohearent Audio and
+pressed at RTI - features premium quality vinyl reissues of jazz titles
+from the Blue Note catalog, as well as other jazz labels controlled by
+Blue Note (Pacific Jazz, Capitol, etc). The series releases two
+single-LP titles every month, four quarterly titles available
+exclusively to members of the <em><a
+href="https://store.bluenote.com/pages/tone-poet-society"
+target="_blank" rel="noopener">Tone Poet Society</a></em> - the Tone
+Poet subscription service - and occasional special releases that occur
+throughout the year. The albums are packaged in tip-on jackets, and many
+are gatefold jackets with session photos (when available). Some of the
+reissues also feature newly commissioned inserts and booklets written by
+established jazz journalists.</p>
+<p>This document represents my experience and reactions listening to
+these albums. The annotations aren’t meant to be critical reviews, and
+subject to changes based on whim. They’re my - in the moment - emotional
+response to the music as I hear it. The “Gems” are my favorite titles in
+the long term, and “Essentials” are additional titles I play on a
+reasonably regular basis, and would miss if they were gone. All the rest
+are left together under “Everything Else.” Many of those titles could
+change to “Essential” - or the other way around - as I revisit them and
+experience a different listening perspective. It’s all pretty fluid. It
+can be affected by what I was listening to beforehand, or my current
+mood. That’s how music works.</p>
+<p>I don’t generally comment on sound quality. The Tone Poet releases
+typically sound as best as they can be made to, but sometimes I’ll point
+out something especially notable. In any case, it’s really 100% about
+the music first. For the most part the Tone Poet series just gives us a
+common basis of excellent quality all around, so that doesn’t need to be
+a consideration in general.</p>
+<p>These notes include the Tone Poet Society (TPS) “Exclusive” quarterly
+releases, available to members only. They are limited to 1000 numbered
+copies and include an extra session photo insert. The appendix lists
+them separately.</p>
+<p>N.B.: Ordering within a category is alphabetical by artist, and
+chronological by recording date.</p>
+<p>Feedback — corrections, suggestions, kudos — is always welcome. Use
+the email button at the top right of the web page (no GitHub account
+needed), or, if you have one, open an issue or discussion on the <a
+href="https://github.com/wetted/complete-tone-poet-notes"
+target="_blank" rel="noopener">GitHub repository</a>.</p>
+<h4 id="heres-whats-on-tap-for-the-2027-releases">Here’s what’s on tap
+for the 2027 releases…</h4>
+<p>Monthly releases, quarterly exclusives and special releases (TBD)
+throughout the year.</p>
+<ul>
+<li>Q1 Exclusive: Grant Green <em>Am I Blue</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/january-8-2027"
+target="_blank" rel="noopener">January</a>: Donald Byrd <em>Free
+Form</em>, Pepper Adams <em>Pepper Adams Plays The Compositions Of
+Charles Mingus</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/february-5-2027"
+target="_blank" rel="noopener">February</a>: Lee Morgan
+<em>Charisma</em>, Carmell Jones, <em>Business Meetin’</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/march-5-2027"
+target="_blank" rel="noopener">March</a>: Bobby Hutcherson
+<em>Spiral</em>, Art Farmer <em>Modern Art</em></li>
+<li>Q2 Exclusive: <em>TBD</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/april-2-2027"
+target="_blank" rel="noopener">April</a>: Andrew Hill <em>Ocho
+Rios</em>, Clifford Jordan &amp; John Gilmore <em>Blowing In From
+Chicago</em></li>
+<li><a href="https://jazzandcoffee.substack.com/i/224080469/may-7-2027"
+target="_blank" rel="noopener">May</a>: Nancy Wilson &amp; Cannonball
+Adderley <em>Nancy Wilson/Cannonball Adderley</em>, Sonny Clark <em>Cool
+Struttin’, Vol. 2</em></li>
+<li><a href="https://jazzandcoffee.substack.com/i/224080469/june-4-2027"
+target="_blank" rel="noopener">June</a>: Hank Mobley <em>Hank Mobley And
+His All-Stars</em>, Wayne Shorter <em>Super Nova</em></li>
+<li>Q3 Exclusive: <em>TBD</em></li>
+<li><a href="https://jazzandcoffee.substack.com/i/224080469/july-2-2027"
+target="_blank" rel="noopener">July</a>: Clifford Brown &amp; Zoot Sims
+<em>Jazz Immortal</em>, Grant Green <em>Grantstand</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/august-6-2027"
+target="_blank" rel="noopener">August</a>: The Three Sounds
+<em>Moods</em>, Benny Golson <em>Benny Golson and the
+Philadelphians</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/september-3-2027"
+target="_blank" rel="noopener">September</a>: Chet Baker &amp; Russ
+Freeman <em>Chet Baker Quartet Featuring Russ Freeman</em>, Art Blakey
+<em>The Freedom Rider</em></li>
+<li>Q4 Exclusive: <em>TBD</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/october-1-2027"
+target="_blank" rel="noopener">October</a>: Herbie Nichols <em>Herbie
+Nichols Trio, Vol. 2</em>, Bud Shank &amp; Carmell Jones <em>New
+Groove</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/november-5-2027"
+target="_blank" rel="noopener">November</a>: Duke Ellington <em>The Duke
+Plays Ellington</em>, Bobby Hutcherson <em>Cirrus</em></li>
+<li><a
+href="https://jazzandcoffee.substack.com/i/224080469/december-3-2027"
+target="_blank" rel="noopener">December</a>: Curtis Fuller <em>Bone
+&amp; Bari</em>, Elvin Jones <em>The Ultimate</em></li>
+</ul>
+<h1 id="the-tone-poet-catalog">The Tone Poet Catalog</h1>
+<h2 id="special-mention-7">Special Mention (7)</h2>
+<details class="collapsible" open><summary>These are significant, historically or otherwise, and worthy of
+inclusion in anyone’s collection.</summary>
+<ul>
+<li><span id="w762"></span>W762: <strong>Nat King Cole, <em>After
+Midnight: The Complete Sessions</em></strong> (1956) - this 2-LP set is
+fantastic. I’m not normally a NKC fan, but this amazes me. Mastered from
+previously unused phono reels (like the Sinatra Tone Poet releases),
+this mono sounds so good. Great music, and NKC, et al. sound like are in
+the room with you. See the Tracking Angle <a
+href="https://trackingangle.com/music/the-tone-poet-after-midnight-the-complete-sessions-takes-you-closer-to-the-source"
+target="_blank" rel="noopener">review</a> by Michael Fremer.</li>
+<li><span id="blp-1577"></span>BLP-1577: <strong>John Coltrane, <em>Blue
+Train</em></strong> (1957) - MMJ SRX might have a little better treble
+extension, bass sounds much better on the TP.<br />
+</li>
+<li><span id="bst-1577"></span>BST-1577: <strong>John Coltrane, <em>Blue
+Train: The Complete Masters</em></strong> (1957) - I like the ‘narrow’
+stereo mix of this particular reissue better than the mono. I feel like
+the music is more in the room with me.<br />
+</li>
+<li><span id="t762"></span>T762: <strong>Miles Davis, <em>Birth of the
+Cool</em></strong> (1949, 1950) - and so it begins….<br />
+</li>
+<li><span id="bn-1581"></span>BN-1581: <strong>Sonny Rollins, <em>A
+Night at the Village Vanguard: The Complete Masters</em></strong> (1957)
+- This is a must-have, and getting the 3-LP version is well worth
+it.<br />
+</li>
+<li><span id="w581"></span>W581: <strong>Frank Sinatra, <em>In the Wee
+Small Hours</em></strong> (1954, 1955) - I like FS but am not what you’d
+call a fan. It’s not my normal jam. Nevertheless, this album is amazing,
+and the sonic quality is astonishing.<br />
+</li>
+<li><span id="w653"></span>W653: <strong>Frank Sinatra, <em>Songs for
+Swingin’ Lovers</em></strong> (1955, 1956) - Same comment as the other
+FS release. Consider both as must-have Tone Poet releases.<br />
+</li>
+</ul>
+</details>
+<h2 id="the-gems-20">The Gems (20)</h2>
+<details class="collapsible" open><summary>These are my favorites. They are like the Essential titles, but with
+something about them that’s extra special.</summary>
+<ul>
+<li><span id="st-70"></span>ST-70: <strong>Curtis Amy/Dupree Bolton,
+<em>Katanga</em></strong> (1963) - This album smokes!!! A gem of the
+Tone Poet series. Thanks to Joe…I had no idea about this album. Now it’s
+a favorite of my collection. “Native Land” is amazing, in the same way
+Lee Morgan’s title track is on <em>Search For The New Land.</em><br />
+</li>
+<li><span id="pj-18"></span>PJ-18: <strong>Chet Baker Art Pepper Sextet,
+<em>Picture of Heath</em></strong> (aka <em>Playboys</em>) (1956) - If
+you want a great 50s mono west coast session that is excellently played,
+has great tunes, and first rate remastering, this is the one to
+get.<br />
+</li>
+<li><span id="t742"></span>T742: <strong>Serge Chaloff, <em>Blue
+Serge</em></strong> (1956) - This was new to me when released as a Tone
+Poet, and is now a favorite. The performances, recording and mastering
+on this are magnificent. The music is wonderful. What a fun album to
+listen to. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/june-6-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84226"></span>BST-84226: <strong>Don Cherry,
+<em>Complete Communion</em></strong> (1965) - Don’s first leader date
+for Blue Note and a masterpiece of the catalog, and jazz in general.
+This is arguably the finest Blue Note avant-garde title of the 1960s.
+Each musician is dialed in and on fire, and the music is superb in every
+way. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/september-5-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84384"></span>BST-84384: <strong>Sonny Clark, <em>The
+Art of the Trio</em></strong> (1957, 1958) - This special release of
+Sonny Clark trios is fantastic and sounds great, and is even better than
+BST-81579 <em>Sonny Clark Trio</em>.<br />
+</li>
+<li><span id="bst-84224"></span>BST-84224: <strong>Ornette Coleman,
+<em>At the “Golden Circle,” Stockholm, Volume One</em></strong> (1965) -
+This is a masterpiece and the mastering is amazing. The opening is one
+of the most dramatic and exciting in jazz history and never fails to
+blow my mind. One of the best live albums of the Blue Note
+catalog.<br />
+</li>
+<li><span id="ss18039"></span>SS18039: <strong>Chick Corea, <em>Now He
+Sings, Now He Sobs</em></strong> (1968) - This is my #1 Tone Poet title.
+This is piano trio perfection. I love it. When I upgrade my system it’s
+the first thing I want to hear. I have a spare copy just in case.<br />
+</li>
+<li><span id="blp-1524"></span>BLP-1524: <strong>Kenny Dorham,</strong>
+<strong><em>The Complete ’Round About Midnight at the Cafe
+Bohemia</em></strong> )1956) - This is fantastic. The MMJ45 was good,
+but this takes it to another level. The music, performances, mastering,
+everything are all top tier.<br />
+</li>
+<li><span id="bst-81583"></span>BST-81583: <strong>Curtis Fuller,
+<em>Volume 3</em></strong> (1957) - This smokes right off the bat. Sonny
+Clark is on fire. No, wait, everyone is! See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/december-4-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-73160"></span>ST-73160: <strong>Andrew Hill, <em>Dance
+With Death</em></strong> (1968) - This is great for all kinds of
+reasons, but Joe Farrell is the standout here. He kills it. Some of the
+best playing I’ve heard from him.<br />
+</li>
+<li><span id="bst-84217"></span>BST-84217: <strong>Andrew Hill,
+<em>Compulsion!!!!!</em></strong> (1965) - This is not for casual
+listening or background music. It’s a bit unhinged (in a good way) and
+requires more focused listening than other titles, but once you wrap
+your head (and ears) around it, you’ll understand the brilliance of this
+session. One of the best Blue Note avant-garde titles. I think I hear
+some Edgar Varèse influence, and that’s a very good thing. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/march-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-89002"></span>BST-89002: <strong>Sheila Jordan,
+<em>Portrait of Sheila</em></strong> (1962) - A very rare vocal jazz
+album of the Blue Note 60s, but it’s amazing. Such an intimate session,
+perfectly accompanied (guitar, bass, drums) with delicacy and grace.
+This is a perfect vocal jazz session if any are, IMHO. I’m not normally
+a big vocal jazz fan, but I love this. No one should pass on it. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/november-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="b003313501"></span>B003313501: <strong>Charles Lloyd,
+<em>Tone Poem</em></strong> (2020) - This is an excellent modern album,
+and with Bill Frisell to boot. The steel guitar is a nice touch too,
+delicious actually. Charles Lloyd and Bill Frisell are both national
+treasures - needless to say - and they really shine here.<br />
+</li>
+<li><span id="bst-84106"></span>BST 84106: <strong>Jackie McLean,
+<em>Let Freedom Ring</em></strong> (1962) - A forward-looking session
+with a taste of what’s to come. Nobody does altissimo like Jackie - a
+thing to anticipate. Billy Higgins is a perfect accompaniment, and at
+his best. Walter Davis Jr lays down some great groundwork. Lewis keeps
+it moving too. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/september-6-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="blp-1519"></span>BLP-1519: <strong><em>Herbie Nichols
+Trio</em></strong> (1955, 1956) - This is excellent and a classic piano
+trio from the BN mono era. About as Monk-ish as it gets without being
+Monk (and I mean that in a good way). A gem of the BN mono piano
+trios.<br />
+</li>
+<li><span id="st-85"></span>ST-85: <strong>Joe Pass, <em>For
+Django</em></strong> (1964) - Along with <em>Virtuoso</em> one of Joe’s
+best albums. A guitar jazz classic in every way, and this reissue sounds
+great.<br />
+</li>
+<li><span id="ilp-606"></span>ILP-606: <strong>Art Pepper, <em>Modern
+Art</em></strong> (1956, 1957) - Excellent quartet session from ’56-’57.
+One of the best mono reissues I’ve heard. The music is fantastic. Art
+smokes this. What a wonderful surprise from Joe Harley. The
+recording/mastering are extraordinary. Wow! See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/april-4-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-84206"></span>ST-84206: <strong>Sam Rivers,
+<em>Contours</em></strong> (1965) - A favorite of the 60s BN catalog. I
+begged RR @ MMJ for this, but Joe delivered. This is great from
+beginning to end. Hubbard, Hancock, Carter, Chambers! It’s also a great
+- and somewhat gentle - introduction to the more avant-garde side of the
+BN catalog.<br />
+</li>
+<li><span id="bst-84297"></span>BST-84297: <strong>Wayne Shorter,
+<em>Schizophrenia</em></strong> (1967) - My favorite Shorter album from
+the Blue Note catalog. Amazing from start to finish. I challenge you to
+stay seated for “Tom Thumb,” and to try and sit back down for the
+rest.<br />
+</li>
+<li><span id="bn-la006-f"></span>BN-LA006-F: <strong>McCoy Tyner,
+<em>Extensions</em></strong> (1970) - One of Tyner’s best titles.
+Stellar cast of musicians. Alice Coltrane just kills it on the
+harp.<br />
+</li>
+</ul>
+</details>
+<h2 id="essentials-52">Essentials (52)</h2>
+<details class="collapsible" open><summary>These are titles I also enjoy on a fairly regular basis, but are just
+quite not as special as the “Gems.” These are all solid choices for a
+collection.</summary>
+<ul>
+<li><span id="pj-19"></span>PJ-19: <strong>Curtis Amy &amp; Frank
+Butler, <em>Groovin’ Blue</em></strong> (1960, 1961) - This smokes. I
+dare you to keep your feet still. Double dare ya. Play this when you
+need a shot of joy in your life. This is almost a “gem.” And it features
+Hutch! See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/march-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="stereo-62"></span>Stereo-62: <strong>Curtis Amy,
+<em>Tippin’ On Through</em></strong> (Live at the Lighthouse) (1962) -
+…Oh, my…this really has a very cool Jazz Crusader ‘Lighthouse’ vibe to
+it. Snatch this one up quickly before it goes OOS. It’s too much fun to
+miss. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/june-5-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bn-1523"></span>BN-1523: <strong>Kenny Burrell,
+<em>Introducing…</em></strong> (1956) - Great early mono session with
+Flanagan, Chambers, Clarke. Candido adds a special touch.<br />
+</li>
+<li><span id="bn-1543"></span>BN-1543: <strong>Kenny Burrell,
+s/t</strong> (1956) - What’s not to love about Kenny? This is a
+smorgasbord of great stuff, with Kenny in solo, quartet, quintet, sextet
+settings. Each tune is a new adventure. Great stuff.<br />
+</li>
+<li><span id="bst-4060"></span>BST-4060: <strong>Donald Byrd, <em>At The
+Half Note Café</em>, Vol. 1</strong> (1960) - Live, with Pepper Adams.
+The recording is ace. One of the best live albums of the period. Pepper
+Adams always the bonus, and he is great on this.<br />
+</li>
+<li><span id="bst-84061"></span>BST-84061: <strong>Donald Byrd, <em>At
+The Half Note Café</em>, Vol. 2</strong> (1960) - Same comments as for
+<em>Vol. 1</em>. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/december-5-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-991"></span>LT-991: <strong>Donald Byrd,
+<em>Chant</em></strong> (1961) - With Pepper Adams and Herbie Hancock,
+and it starts off with a smoking version of “I’m An Old Cowhand”! It’s a
+shame Pepper Adams never did a leader session on BN. This is up there
+with <em>Cat Walk</em>.<br />
+</li>
+<li><span id="bst-84118"></span>BST-84118: <strong>Donald Byrd, <em>Free
+Form</em></strong> (1961) - With Wayne Shorter and Herbie Hancock. This
+is one of the better Byrd Tone Poet releases outside the sessions with
+Pepper Adams. Wayne is great on this. Billy Higgins is always a bonus.
+Wayne makes it special. Has some ‘free form’ to it too (which is great).
+See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/224080469/january-8-2027"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84292"></span>BST-84292: <strong>Donald Byrd, <em>Slow
+Drag</em></strong> (1967) - From Billy Higgins’ stoned poetry in the
+opener to the end, this album is great, and a must-have. A favorite of
+the post-Pepper Adams collaborations.<br />
+</li>
+<li><span id="bst-81569"></span>BST-81569: <strong>Paul Chambers,
+<em>Bass On Top</em></strong> (1957) - With Kenny Burrell, Hank Jones,
+Art Taylor - what a great album. This was unexpected and it’s really
+well-mastered too.<br />
+</li>
+<li><span id="bst-81579"></span>BST-81579: <strong>Sonny Clark,
+<em>Sonny Clark Trio</em></strong> (1957) - This album smokes, from
+beginning to end, and Joe/Kevin did such a great job with the stereo
+master. The first side is the better of the two but both are really
+great.<br />
+</li>
+<li><span id="bst-84225"></span>BST-84225: <strong>Ornette Coleman,
+<em>At the “Golden Circle”, Stockholm, Volume Two</em></strong> (1965) -
+The violin/trumpet thing is a little weird for my taste, but otherwise
+like <em>Volume One</em>.<br />
+</li>
+<li><span id="bn-1545"></span>BN-1545: <strong>Lou Donaldson,
+<em>Wailing With Lou</em></strong> (1957) - 50s hard bop session. This
+is one of my favorites of Poppa Lou’s earlier BNs. Donald Byrd is in
+great form too. I think this should have been a regular Tone Poet
+release (instead of an Exclusive). It’s really quite good. Art Taylor is
+great on “Caravan.”<br />
+</li>
+<li><span id="bst-84280"></span>BST-84280: <strong>Lou Donaldson,
+<em>Midnight Creeper</em></strong> (1968) - This really boogies. Blue
+Mitchell and Lou on the front line, and George Benson plus Lonnie Smith
+seal the deal, as well as Leo Morris on drums (aka Idris Mohammed). See
+Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/january-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-20119"></span>ST-20119: <strong>Booker Ervin,
+<em>Structurally Sound</em></strong> (1966) - Excellent, smokin’ hard
+bop session, featuring Charles Tolliver, with John Hicks. Nice cover of
+“Stolen Moments,” [i.e. <em>The Blues and the Abstract Truth</em>]. See
+Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/october-2-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84176"></span>BST-84176: <strong>Dexter Gordon,
+<em>One Flight Up</em></strong> (1964) - NHOP! And RvG never did a bass
+that well, IIRC. This is a great Dexter album. With Donald Byrd, Kenny
+Drew.<br />
+</li>
+<li><span id="bn-1587"></span>BN-1587: <strong>Bennie Green, <em>Back On
+The Scene</em></strong> - This album doesn’t have a moment that isn’t
+great late 50s hard bop. The tunes and performances are all top notch.
+And another TP example that argues well for having a true mono cartridge
+in a system. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/february-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84126"></span>BST-84126: <strong>Herbie Hancock,
+<em>My Point of View</em></strong> (1963) - With a stellar cast of
+sidemen. One of Herbie’s best BN releases, IMO<br />
+</li>
+<li><span id="bst-84321"></span>BST-84321: <strong>Herbie Hancock,
+<em>The Prisoner</em></strong> (1969) - 11-piece band. Great album, and
+more outside than other BN Herbie albums. All seven Herbie Hancock BNs
+are essential or gems. I place this somewhere in the middle of
+them.<br />
+</li>
+<li><span id="bt-85123"></span>BT-85123: <strong>Joe Henderson,
+<em>State of the Tenor, Volume One</em></strong> (1985) - This is great.
+I like it better than Vol.2. These are almost, but not quite gems. Close
+though. :)<br />
+</li>
+<li><span id="bt-85126"></span>BT-85126: <strong>Joe Henderson,
+<em>State of the Tenor, Volume Two</em></strong> (1985) - I love “Boo
+Boo’s Birthday”…What a birthday it must have been!<br />
+</li>
+<li><span id="bst-84303"></span>BST 84303: <strong>Andrew Hill,
+<em>Grass Roots</em></strong> (1968) - This reissue sounds amazing. All
+Hill compositions drive excellent contributions from the performers. See
+Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/january-3-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84172"></span>BST-84172: <strong>Freddie Hubbard,
+<em>Breaking Point</em></strong> - A favorite of mine from Freddie as a
+BN leader. This is so good. Has some great avant-garde underpinnings,
+great tunes, and excellent performances. It so wants to be a Gem it just
+needs that little extra something for me….call it Essential+, with a
+reassessment in store.<br />
+</li>
+<li><span id="st-21437"></span>ST-21437: <strong>Bobby Hutcherson,
+<em>The Kicker</em></strong> (1963) - Very good, with Joe Henderson,
+Green on 3/5 tracks. I like the second side much better. “Step Lightly”
+is the highlight, and so cool: almost has a “Search For The New Land”
+vibe to it.<br />
+</li>
+<li><span id="bst-84244"></span>BST-84244: <strong>Bobby Hutcherson,
+<em>Stick Up!</em></strong> (1966) - After <em>Happenings</em> and
+<em>Total Eclipse</em>, this is one of my favorites. Stellar line-up.
+“Verse” on side two is a gem on its own &amp; has a real
+<em>Happenings</em> vibe to it. Bobby and Joe kill it. Joe always kills
+it! Makes me think I need to revisit the other Tone Poet Hutcherson
+releases for a new review.<br />
+</li>
+<li><span id="st-31963"></span>ST-31963: <strong>Bobby Hutcherson,
+<em>Oblique</em></strong> (1967)- Excellent quartet session with
+Hancock. The second side is slightly more adventurous, I think.<br />
+</li>
+<li><span id="bst-84291"></span>BST-84291: <strong>Bobby Hutcherson,
+<em>Total Eclipse</em></strong> (1968) - One of Hutch’s better efforts,
+and with a great band including Chick Corea and Harold Land. This is my
+favorite Tone Poet Hutch. Goofy album cover. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/may-3-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-27"></span>ST-27: <strong>Jazz Crusaders, <em>Freedom
+Sound</em></strong> (1961) - Love this album. Jazz Crusaders have a
+unique vibe and the music is great fun. I hope for the
+<em>Lighthouse</em> ’62, ’66 and ’68 albums. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/january-3-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-29"></span>ST-29: <strong>Carmell Jones, <em>The
+Remarkable Carmel Jones</em></strong> (1961) - Gary Peacock makes this
+special, especially on “Sad March.” Jones’ solo on “Come Rain or Come
+Shine” is a bonus.<br />
+</li>
+<li><span id="bst-84331"></span>BST-84331: <strong>Elvin Jones,
+<em>Poly-Currents</em></strong> (1979) - This is right up there with the
+two MMJ45 titles. Almost seems crazy to have Pepper, but he’s really
+good. Candido is icing on the cake. I love the flute on this. Great
+stuff, especially side 2. See Syd Schwartz’s <em>Jazz &amp; Coffee</em>
+<a href="https://jazzandcoffee.substack.com/i/138672096/january-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="jwlp-8"></span>JWLP-8: <strong>Lawrence Marable,
+<em>Tenorman</em></strong> (1956) - A smokin’ mid-50s hard bop session.
+Includes Sonny Clark. James Clay is great on tenor. See Syd Schwartz’s
+<em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/march-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84218"></span>BST-84218: <strong>Jackie McLean,
+<em>Action</em></strong> (1964) - Tolliver, Hutch, McBee, Higgins…what
+can possibly go wrong? I always love Hutch when he is playing outside,
+and this is a great example. Jackie knows how to make altissimo musical,
+rather than an annoying gimmick. Make no mistake, this smokes. Almost a
+Gem. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/march-1-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84214"></span>BST-84214: <strong>Blue Mitchell,
+<em>Down With It</em></strong> (1965) - This is top-tier Blue Mitchell
+title. Chick’s playing is very funky, in a wonderful Chick way. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/february-2-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84257"></span>BST-84257: <strong>Blue Mitchell,
+<em>Boss Horn</em></strong> (1966) - Blue is having a party and you’re
+invited. This is a fun album. Great charts! Bonus for two tracks of
+Chick Corea compositions with Chick playing. This almost a Gem. Sadly,
+it’s not a regular TP release.<br />
+</li>
+<li><span id="bst-84209"></span>BST-84209: <strong>Hank Mobley,
+<em>Dippin’</em></strong> (1965) - One of my favorite Hank Mobley
+albums, and “Recada Bossa Nova” is a highlight. Great lineup too. See
+Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/november-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-995"></span>LT-995: <strong>Hank Mobley, <em>A Slice of
+the Top</em></strong> (1966) - One of the best Tone Poet Mobley
+reissues. Love the tuba and euphonium. This isn’t your typical Hank
+Mobley album. It has a different vibe, but it’s great. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/december-6-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-81578"></span>BST-81578: <strong>Lee Morgan, <em>The
+Cooker</em></strong> (1957) - And what a cooker it is. Love Pepper Adams
+and Bobby Timmons. I’m a sucker for Adam’s (and others) baritone anyway.
+“Just One of Those Things” elevates the stature of this album - the
+solos really smoke. Actually, all of side two is insane. “A Night In
+Tunisia” is really good too.<br />
+</li>
+<li><span id="bst-84095"></span>BST-84095: <strong>Leo Parker,
+<em>Rollin’ With Leo</em></strong> (1961) - Leo did two albums for Blue
+Note. Both are great. I hope Joe does <em>Let Me Tell You About It</em>
+also. Anyway, this swings and if you can keep your feet still you’re
+obviously pushing up the daisies, or your phono cartridge needs
+replacement. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/may-2-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84229"></span>BST-84229: <strong>Big John Patton,
+<em>Got A Good Thing Goin’</em></strong> (1966) - Sometimes omitting a
+tenor from the normal organ/sax/guitar combo of the era works really
+well, and this is one of those. This album smokes it. Grant Green is on
+fire, and the interplay between musicians is great. This has become one
+of my favorites of the early 60s B3 organ combo sessions. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/july-3-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84114"></span>BST-84114: <strong>Ike Quebec, <em>Bossa
+Nova Soul Samba</em></strong> (1962) - My favorite Ike Quebec album. I
+really love the Bossa Nova tunes and vibe of the album. This is an easy
+pick, especially if you like Bossa Nova (i.e. Getz/Gilberto), but with a
+bit more blues/soul angle. See Syd Schwartz’s <em>Jazz &amp; Coffee</em>
+<a href="https://jazzandcoffee.substack.com/i/178500498/august-7-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84032"></span>BST-84032: <strong>Sonny Red, <em>Out of
+The Blue</em></strong> (1959, 1960) - This strikes me as one of the most
+perfect hard bop sessions of the late 50s. Great memorable tunes, great
+lineup, well played. Nice balance to the mix of tunes too. This is a gem
+of hard bop, but I’m not too quick to make it a “Gem” of the Tone Poets.
+Call it a candidate for now. Essential+ for the time being.<br />
+</li>
+<li><span id="bst-84006"></span>BST-84006: <strong>Dizzy Reece,
+<em>Blues In Trinity</em></strong> (1958) - Some really serious trumpet
+playing on this. Reese and Donald Byrd pushing each other to greatness.
+“Close-up” really smokes. The recording and mastering sound great. Piano
+features more prominently than RVG recordings with brass/reed frontline:
+I like that. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/february-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-1056"></span>LT-1056: <strong>Wayne Shorter,
+<em>Etcetera</em></strong> (1965) - More great Shorter from mid-60s.
+Compositionally mature, great lineup with Hancock, McBee,
+Chambers.<br />
+</li>
+<li><span id="bst-84219"></span>BST-84219: <strong>Wayne Shorter,
+<em>The All Seeing Eye</em></strong> (1965) - One of Shorter’s best
+albums. This might be the peak of Wayne’s compositional and
+improvisational maturity for Blue Note. He did great stuff before and
+after, but this is exceptional. He’s deep into the 2nd Great Quartet at
+this time, and it shows. “Chaos” is mind-blowing!<br />
+</li>
+<li><span id="bst-84363"></span>BST-84363: <strong>Wayne Shorter,
+<em>Odyssey of Iska</em></strong> (1970) - Excellent precursor to the
+brilliant first three Weather Report albums of ’71-’72. Think of this as
+the Weather Report 0th album that Zawinul and Vitous never showed up
+for. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/july-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="b0031476-01"></span>B0031476-01: <strong>Dr. Lonnie Smith,
+<em>All In My Mind</em></strong> (2018) - Smith, plus guitar and drums.
+This is a great set. I’m a bit biased since I saw him in concert, and he
+was so friendly, welcoming and kind to my wife and me when we met him
+afterwards.<br />
+</li>
+<li><span id="bn-1584"></span>BN-1584: <strong>Louis Smith, <em>Here
+Comes Louis Smith</em></strong> (1958) - This smokes, and Cannonball
+Adderley is great, as always. This should have been a regular Tone Poet
+release. It’s also one of the better monos I’ve heard. Almost a
+Gem.<br />
+</li>
+<li><span id="st-84162"></span>ST-84162: <strong>Stanley Turrentine,
+<em>Hustlin’</em></strong> (1964) - With Shirley Scott and Kenny
+Burrell. Great example of 60s B3/Tenor/Guitar combo jazz, with great
+gospel/soul/funk underpinnings.<br />
+</li>
+<li><span id="bst-84338"></span>BST-84338: <strong>McCoy Tyner,
+<em>Expansions</em></strong> (1970) - One of the great Tyner Blue Note
+sessions, although <em>Extensions</em> (the follow up, with Alice
+Coltrane) is better, IMO.<br />
+</li>
+<li><span id="bst-84180"></span>BST-84180: <strong>Anthony Williams,
+<em>Life Time</em></strong> (1964) - One of the better Blue Note
+avant-garde titles, with a stellar lineup, and well worth the effort to
+wrap your head around. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/april-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-90415"></span>BST-90415: <strong>Larry Young,
+<em>Mother Ship</em></strong> (1969) - This is not your <em>Unity</em>.
+It’s rather more avant-garde, but once you give it some focus, you will
+be rewarded. Make sure you come around to side two: there be magic. This
+is a great album. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/april-3-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="trlp-20"></span>TRLP 20: <strong>Doug Watkins, <em>Watkins
+At Large</em></strong> (1956) - This is excellent. Love Watkins’ bass
+but everyone is on fire, and the mono sound is fantastic. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/june-7-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+</ul>
+</details>
+<h2 id="everything-else-106">Everything else (106)</h2>
+<details class="collapsible" open><summary>If collection size is no object, these are also great and worth
+having. There’s no real reason to think anything here isn’t worth
+acquiring. I haven’t ever heard a Tone Poet I dislike.</summary>
+<ul>
+<li><span id="ws-219"></span>WS-219: <strong>Pepper Adams, <em>Pepper
+Adams Plays The Compositions Of Charles Mingus</em></strong> (1963) -
+Pepper was in &amp; out of the Mingus Jazz Workshop (read Syd’s notes).
+He’s a favorite of mine on baritone, and I wish he recorded a leader
+date for Blue Note. When I listen to this collection of classic Mingus
+tunes I want to hear the Mingus versions too. It’s a great listen.
+Pepper always satisfies. See Syd Schwartz’s <em>Jazz &amp; Coffee</em>
+<a href="https://jazzandcoffee.substack.com/i/224080469/january-8-2027"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="pj-1202"></span>PJ-1202: <strong>Chet Baker, <em>Sings and
+Plays</em></strong> (1955) - Really quite good, although I’m not big on
+jazz vocals for the most part. The sound quality of this is
+remarkable.<br />
+</li>
+<li><span id="pj-1222"></span>PJ-1222: <strong>Chet Baker,
+<em>Sings</em></strong> (1954, 1956) - Also quite good, although I’m not
+big on jazz vocals for the most part.<br />
+</li>
+<li><span id="b0038167"></span>B0038167: <strong>Jonathan Blake,
+<em>Homeward Bound</em></strong> (2020) - this is one of the better
+contemporary jazz albums I’ve heard, and keeps growing on me. Have a
+hanky ready for the tear-jerker notes by Syd. See Syd Schwartz’s
+<em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/december-5-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84258"></span>BST-84258: <strong>Art Blakey, <em>The
+Witch Doctor</em></strong> (1961) - Another great Jazz Messengers. Could
+be an essential Tone Poet.<br />
+</li>
+<li><span id="bst-84347"></span>BST-84347: <strong>Art Blakey, <em>Roots
+&amp; Herbs</em></strong> (1961) - “Ping Pong” is great! And it keeps
+going good. Could be essential Jazz Messengers.<br />
+</li>
+<li><span id="b0030487-01"></span>B0030487-01: <strong>Tina Brooks,
+<em>Minor Move</em></strong> (1958) - “Nutville” is great. Doug Watkins’
+bass sounds fantastic on it.<br />
+</li>
+<li><span id="bst-40536"></span>BST-40536: <strong>Tina Brooks, <em>The
+Waiting Game</em></strong> (1961) - Good hard bop blowing session…OK,
+but not one of my favorites.<br />
+</li>
+<li><span id="bn-3052"></span>BN-3052: <strong>Kenny Burrell, <em>KB
+Blues</em></strong> (1957) - Always love KB. This is a mixed session
+worth having, but the other KB titles are better for the most part. The
+2nd side is better than the 1st.<br />
+</li>
+<li><span id="bst-84021"></span>BST-84021: <strong>Kenny Burrell, <em>On
+View At The Five Spot Café: The Complete Masters</em></strong> (1959) -
+Live sessions, with Tina Brooks, Art Blakey, et al. Piano is a bit out
+of tune, but they often are for the live sets of this period.<br />
+</li>
+<li><span id="trlp4"></span>TRLP4: <strong>Donald Byrd, <em>Byrd’s Eye
+View</em></strong> (1955) - Transition reissue of a mid-50s bop session.
+Great band, great tunes, excellent mono sound. The first side is
+stronger than the second. See Syd Schwartz’s <em>Jazz &amp; Coffee</em>
+<a href="https://jazzandcoffee.substack.com/i/138672096/may-3-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="trlp-17"></span>TRLP-17: <strong>Donald Byrd, <em>Byrd
+Blows on Beacon Hill</em></strong> (1956) - A really nice live mid-50s
+trumpet quartet session. See Syd Schwartz’s <em>Jazz &amp; Coffee</em>
+<a href="https://jazzandcoffee.substack.com/i/138672096/july-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84048"></span>BST-84048: <strong>Donald Byrd, <em>Byrd
+In Flight</em></strong> (1960) - “Ghana” starts the album off great.
+Really good, memorable tune.<br />
+</li>
+<li><span id="bst-84258-1"></span>BST-84258: <strong>Donald Byrd,
+<em>Blackjack</em></strong> (1967) - It’s the same band (plus Mobley) as
+<em>Slow Drag</em>, but just doesn’t quite have the energy and
+brilliance of it. Still, this is a great hard bop session worth
+having.<br />
+</li>
+<li><span id="bst-31975"></span>BST 31975: <strong>Donald Byrd,
+<em>Kofi</em></strong> (1969, 1979) - There are two sessions here. Side
+1 is great, really boogies. Second side more fusion-like, and also
+great. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/october-4-2024"
+target="_blank" rel="noopener">comments</a>.<br />
+</li>
+<li><span id="bst-22674"></span>BST-22674: <strong>Sonny Clark, <em>My
+Conception</em></strong> (1959) - Smokin’ good session with Byrd and
+Mobley (Chambers/Blakey round out rhythm section).<br />
+</li>
+<li><span id="bst-84246"></span>BST-84246: <strong>Ornette Coleman,
+<em>The Empty Foxhole</em></strong> (1966) - A young Denardo Coleman on
+drums - IDK: he sounds like he can’t keep up and doesn’t know what to
+do. Charlie Haden on bass. Ed Blackwell or Billy Higgins would have been
+great choices, IMO. But that violin! This album evokes controversy and
+argument. Some love it, some really don’t. I’m not a huge fan of this
+album, TBH. I need to revisit this, and open my mind to it more.<br />
+</li>
+<li><span id="bst-84287"></span>BST-84287: <strong>Ornette Coleman,
+<em>New York is Now</em></strong> (1968) - With Dewey Redman, Jimmy
+Garrison, Elvin Jones. Good stuff, bettered with Love Call. Jimmy
+Garrison’s bass sounds great.<br />
+</li>
+<li><span id="bst-84356"></span>BST-84356: <strong>Ornette Coleman,
+<em>Love Call</em></strong> (1968) - Great album, and Dewey Redman,
+Jimmy Garrison, Elvin Jones are excellent.<br />
+</li>
+<li><span id="bst-84018"></span>BST 84018: <strong>Walter Davis Jr.,
+<em>Davis Cup</em></strong> (1959) - Opening tune has almost a big band
+vibe to it (in a good way). This version sounds better than I remember
+of the AP45.<br />
+</li>
+<li><span id="bst-84066"></span>BST-84066: <strong>Lou Donaldson,
+<em>Here ’Tis</em></strong> (1961) - Classic sax/guitar/organ combo of
+the early 60s, featuring Grant Green and Baby Face Willette. Great
+example of the genre.<br />
+</li>
+<li><span id="bst-84271"></span>BST-84271: <strong>Lou Donaldson,
+<em>Mr. Shing-a-Ling</em></strong> (1967) - Followup album to
+<em>Alligator Boogaloo</em> (also great) and predecessor to <em>Midnight
+Creeper</em>. This is great with Lonnie Smith, Blue Mitchell. “The Kid”
+is the highlight of the album.<br />
+</li>
+<li><span id="st-11"></span>ST-11: <strong>Kenny Dorham/Jackie McLean,
+<em>Inta Somethin’</em></strong> (1962) - Good straightforward session.
+I need to revisit this. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/june-7-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="pj-14"></span>PJ-14: <strong>Teddy Edwards, <em>Sunset
+Eyes</em></strong> (1960) - This is a nice session. Billy Higgins and
+Leroy Vinnegar are great as always. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/april-4-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="15017"></span>15017: <strong>Duke Ellington, <em>Money
+Jungle</em></strong> (1962) - Trio session from some legendary
+musicians.<br />
+</li>
+<li><span id="bst-84314"></span>BST-84314: <strong>Booker Ervin, <em>Tex
+Book Tenor</em></strong> (1968)- Starts with an eastern-like vibe that’s
+great with “Gichi,” and “204” just smokes. Woody Shaw, Billy Higgins
+can’t be wrong to bring on a recording date. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/march-1-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="wp-1246"></span>WP-1246: <strong>Gil Evans, <em>New Bottle
+Old Wine</em></strong> (1958) - Good big band album, as is all Gil
+Evans. I have heard.<br />
+</li>
+<li><span id="wp-1270"></span>WP-1270: <strong>Gil Evans, <em>Great Jazz
+Standards</em></strong> (1959) - Another well-done big band album of
+some great jazz tunes.<br />
+</li>
+<li><span id="bst-84083"></span>BST-84083: <strong>Dexter Gordon,
+<em>Dexter Calling…</em></strong> (1961) - A competent session as
+always, but not one of his best. It’s good, but nothing special stands
+out about it for me. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/may-1-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-1051"></span>BST-1051: <strong>Dexter Gordon,
+<em>Landslide</em></strong> (1961, 1962) - This is a solid Dexter album,
+and it’s hard not to like everything on it. But there’s nothing that
+particularly stands out about it, compared to his best efforts. It’s
+great, but not special in any way. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/july-4-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-989"></span>LT-989: <strong>Dexter Gordon,
+<em>Clubhouse</em></strong> (1965) - Nice session, with Freddie Hubbard.
+Good tunes. Not essential, but nice to play now and then. Dexter plays
+really well on this.<br />
+</li>
+<li><span id="bst-84432"></span>BST-84432: <strong>Grant Green, <em>Born
+To Be Blue</em></strong> (1961, 1962) - Nice bluesy session.<br />
+</li>
+<li><span id="lt-1032"></span>LT-1032: <strong>Grant Green,
+<em>Nigeria</em></strong> (1962) - With Sonny Clark, Sam Jones, Art
+Blakey…this album is very good, but not one of my favorite Green albums.
+“Airegin” is a strong opener, it smokes. Art Blakey is excellent on this
+album.<br />
+</li>
+<li><span id="bst-84111"></span>BST-84111: <strong>Grant Green, <em>The
+Latin Bit</em></strong> (1962) - Decent album of Latin-themed
+tunes.<br />
+</li>
+<li><span id="bst-84132"></span>BST-84132: <strong>Grant Green,
+<em>Feelin’ The Spirit</em></strong> (1962) - There’s a lot of GG
+reissues. I don’t care much for gospel tunes and almost passed on this,
+but the Tone Poet sounds great and the album has some special moments.
+“Joshua Fit De Battle Ob Jericho” is especially memorable. Herbie
+Hancock is a standout on this.<br />
+</li>
+<li><span id="bst-84139"></span>BST-84139: <strong>Grant Green, <em>Am I
+Blue</em></strong> (1963) - Hybrid tenor/guitar/organ combo playing all
+blues/ballads. Joe Henderson on tenor is always great, as is Big John
+Patton on the B3. Johnny Coles on trumpet rounds the combo out as a
+quintet.</li>
+<li><span id="bst-84202"></span>BST-84202: <strong>Grant Green, <em>I
+Want To Hold Your Hand</em></strong> (1965) - organ/tenor/guitar combo
+album typical of the 60s style with Mobley/Young and Elvin Jones! I
+didn’t care much for this originally and can pass on the title cover of
+the Beatles, but the jam of the guitar/organ/tenor combo is pretty good.
+GG’s soloing is on fire (as are the others).<br />
+</li>
+<li><span id="pj-1209"></span>PJ-1209: <strong>Chico Hamilton Quintet,
+<em>Featuring Buddy Collett</em></strong> (1955) - Solid mid-50s quintet
+with Jim Hall on guitar, cello and reeds by Buddy. I like side two
+better. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/september-5-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84151"></span>BST-84151: <strong>Andrew Hill,
+<em>Black Fire</em></strong> (1963) - Joe Henderson, Richard Davis, Roy
+Haynes…what’s not to like?<br />
+</li>
+<li><span id="bst-84203"></span>BST-84203: <strong>Andrew Hill,
+<em>Andrew!!!</em></strong> (1964)- Excellent quintet featuring John
+Gilmore and Hutch. This should be added to any Hill fan’s collection.
+See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/june-6-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-90417"></span>BST-90417: <strong>Andrew Hill,
+<em>Passing Ships</em></strong> (1969) - Great nonet charts, great
+musicians. Love Johnson’s tuba.<br />
+</li>
+<li><span id="bst-84073"></span>BST-84073: <strong>Freddie Hubbard,
+<em>Hub Cap</em></strong> (1961) - Solid had bop session. There’s
+nothing to dislike about it. The second side shines more. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/october-2-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84196"></span>BST-84196: <strong>Freddie Hubbard,
+<em>Blue Spirits</em></strong> (1965) - Starts off with boogie and great
+ensemble of crack musicians.<br />
+</li>
+<li><span id="bst-84108"></span>BST-84108: <strong>Bobby Hutcherson,
+<em>Dialogue</em></strong> (1965)- More avant-garde than other titles,
+with Freddie Hubbard, Sam Rivers, Andrew Hill, Richard Davis, Joe
+Chambers. Bobby plays vibes and marimba. All Andrew Hill and Joe
+Chambers tunes. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/november-1-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84213"></span>BST-84213: <strong>Bobby Hutcherson,
+<em>Components</em></strong> (1965)- This is an odd duck. Side one is
+some of Bobby’s better mid-60s hard bop. Side two is different, and
+rather more avant-garde setting of Joe Chambers compositions. This is
+not an album I play both sides back to back. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/june-5-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-1086"></span>LT-1086: <strong>Bobby Hutcherson,
+<em>Medina</em></strong> (1969) - Great late 60s session featuring
+Harold Land and Stanley Cowell. This album is quite good, but I’m not
+sure it’s essential. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/august-2-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bn-la-551g"></span>BN-LA-551G: <strong>Bobby Hutcherson,
+<em>Montara</em></strong> (1975) - This is a OK, but a bit more
+pop/fusion infused for my taste. I do like Bobby’s marimba playing on
+the album. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/october-3-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84094"></span>BST-84094: <strong>Fred Jackson,
+<em>Hootin’ ’N Tootin’</em></strong> (1962) - One of the better
+tenor/organ/guitar combo sessions in the Tone Poet catalog. If you enjoy
+the genre this is a must-have. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/april-3-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84361"></span>BST-84361: <strong>Elvin Jones,
+<em>Coalition</em></strong> (1970) - Solid Elvin leader date. I like the
+<em>Poly-Currents</em> and the MMJ titles better, but there’s no reason
+to pass on this.<br />
+</li>
+<li><span id="blp-1565"></span>BLP-1565: <strong>Clifford Jordan,
+<em>Cliff Jordan</em></strong> (1957) - 50’s septet hard-bop session
+that delivers. Despite what all the packaging and labels say, this is
+stereo, not mono. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/november-1-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84046"></span>BST-84046: <strong>Duke Jordan,
+<em>Flight to Jordan</em></strong> (1960) - I thought the AP45 was
+really pretty good, but Joe and Kevin worked some magic on this. It’s
+really an excellent session. Dizzy Reese and Stanley Turrentine seal the
+deal, not to mention Workman/Taylor backing it up. See Syd Schwartz’s
+<em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/november-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="pjm-406"></span>PJM-406: <strong>Lee Konitz, <em>Plays
+with the Gerry Mulligan Quartet</em></strong> (1953) - some really good
+early 50s bebop…Konitz, Chet Baker, Gerry Mulligan. Great stuff. Sounds
+great too.<br />
+</li>
+<li><span id="uas-5034"></span>UAS 5034: <strong>Booker Little 4 &amp;
+Max Roach</strong> (1958) - I’m not a big fan of their double-time cover
+of Miles Davis’ “Milestones.” The other tunes are better. Great lineup
+of musicians. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/october-4-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-7243"></span>BST-7243: <strong>Joe Lovano, <em>Trio
+Fascination: Edition One</em></strong> (1997) - This is one of the great
+sax/reed trio albums in the tradition of Sonny Rollins and Joe
+Henderson. With David Holland and Elvin Jones, who are both great on
+this. Great material, excellently performed and played. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/february-2-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-1085"></span>LT-1085: <strong>Jackie McLean,
+<em>Vertigo</em></strong> (1959, 1963) - Solid hard bop session that
+predates yet previews Jackie moving outside towards the avant-garde
+(which I love). The title track is the most forward looking, with Jackie
+stretching a bit more outside. Think of this as a transition session.
+See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/august-7-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84427"></span>BST-84427: <strong>Jackie McLean,
+<em>Tippin’ The Scales</em></strong> (1962) - Very competent, hard bop
+session. There’s nothing to fault here, but I really like his more
+progressive/avant-garde stuff better.<br />
+</li>
+<li><span id="bst-84179"></span>BST-84179: <strong>Jackie McLean,
+<em>It’s Time</em></strong> (1964) - Great session with Tolliver,
+Hancock, McBee, Haynes. Almost an essential. Might promote it with more
+plays.<br />
+</li>
+<li><span id="bst-84223"></span>BST-84223: <strong>Jackie McLean,
+<em>Jacknife</em></strong> (1965) - A fine Jackie McLean session,
+featuring Morgan, Tolliver. Jack DeJohnette on drums is always a bonus.
+However, this session doesn’t seem as inspired as others from the era.
+See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/august-1-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84262"></span>BST-84262: <strong>Jackie McLean,
+<em>New and Old Gospel</em></strong> (1967) - Part of Ornette set. Great
+avant-garde session, with Ornette Coleman on trumpet!<br />
+</li>
+<li><span id="bst-84345"></span>BST-84345: <strong>Jackie McLean,
+<em>Demon’s Dance</em></strong> (1967) - High energy album. This is
+great. Rhythm section is great. Maybe essential. After side one, leaning
+toward essential.<br />
+</li>
+<li><span id="bst-84228"></span>BST-84228: <strong>Blue Mitchell,
+<em>Bring It Home To Me</em></strong> (1966) - Hard bop session and
+highly recommended. Almost an essential, but I like <em>That Thing To
+Do</em> better, and would make that essential, if it were a Tone Poet. I
+might make this an Essential. It’s really quite good.<br />
+</li>
+<li><span id="bn-1560"></span>BN-1560: <strong>Hank Mobley Sextet,
+<em>Hank</em></strong> (1957) - Good mid-50s hard bop session, featuring
+Donald Byrd, who stands out pretty well. I like side two better: “Time
+After Time” is a highlight. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/january-2-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-61006"></span>BST-61006: <strong>Hank Mobley,
+<em>Curtain Call</em></strong> (1957) - This is a great 50s bebop
+session. With Kenny Dorham, Sonny Clark. If you like the other sessions
+Mobley did ’56-’58 don’t pass this one up. I get overwhelmed by all the
+Mobley reissues sometimes (I have more than I listen to), but this one
+is really nice.<br />
+</li>
+<li><span id="b0030597-01"></span>B0030597-01: <strong>Hank Mobley,
+<em>Poppin’</em></strong> (1957) - Surprisingly great blowing/jam
+session from 1957. This might be one of Mobley’s best as a leader.
+Pepper Adams ever a bonus.<br />
+</li>
+<li><span id="bst-84230"></span>BST-84230: <strong>Hank Mobley, <em>A
+Caddy for Daddy</em></strong> (1965) - Recommended, but not essential,
+solid lineup, great playing.<br />
+</li>
+<li><span id="lt-1081"></span>LT-1081: <strong>Hank Mobley, <em>Third
+Season</em></strong> (1967) - Solid hard bop septet session from the
+mid-60s, featuring Lee Morgan. Billy Higgins excellent as always. Sonny
+Greenwich adds some great guitar to the mix. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/march-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-10"></span>ST-10: <strong>Modest Jazz Trio, <em>Good
+Friday Blues</em></strong> (1960) - Guitar/piano/bass trio with Jim
+Hall. Great tunes. Love the performances. See Syd Schwartz’s <em>Jazz
+&amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/september-6-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84177"></span>BST-84177: <strong>Grachan Moncur III,
+<em>Some Other Stuff</em></strong> (1964) - This avant-garde title is
+OK, but not quite as good as <em>Evolution</em>, his other effort for
+BN. Everyone plays great, as one would expect. However, given the
+sidemen on this I wanted more. “Thandiwa” is the highlight. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/may-2-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-81575"></span>BST-81575: <strong>Lee Morgan, <em>City
+Lights</em></strong> (1957) - I love this. Maybe the best of the Lee
+Morgan hard bop sessions of the 50s I’ve heard. And the stereo mix
+sounds great. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/february-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84222"></span>BST-84222: <strong>Lee Morgan,
+<em>Cornbread</em></strong> (1965) - With McLean, Mobley, Hancock - this
+is pretty good,<br />
+</li>
+<li><span id="lt-1091"></span>LT-1091: <strong>Lee Morgan,
+<em>Infinity</em></strong> (1965) - This is OK. McLean is great, Higgins
+is great. Playing is more inspired than songwriting. Title songs are
+meh. “Miss Nettie B” is much better. “Growing Pains” is better than the
+title track.<br />
+</li>
+<li><span id="bst-84426"></span>BST-84426: <strong>Lee Morgan, <em>The
+Rajah</em></strong> (1966) - Mobley and Walton - also a good one.<br />
+</li>
+<li><span id="bst-84335"></span>BST-84335: <strong>Lee Morgan, <em>The
+Sixth Sense</em></strong> (1967) - This is a solid mid-60s hard bop
+session with great performances. Lee Morgan fans and others will not be
+disappointed. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/december-4-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="lt-1031"></span>LT-1031: <strong>Lee Morgan,
+<em>Taru</em></strong> (1968) - George Benson on guitar is great, as is
+Bennie Maupin. Nice mixtures of tunes. Great guitar solos on the two
+‘funky’ tunes. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/august-2-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84082"></span>BST-84082: <strong>Horace Parlan, <em>Up
+&amp; Down</em></strong> (1961) - Hard to go wrong with Horace Parlan,
+who’s such an enjoyable and great pianist. Grant Green and Booker Ervin
+add nice touches (and solos). See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/february-7-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84239"></span>BST-84239: <strong>John Patton, <em>Let
+’Em Roll</em></strong> (1965) - Organ, guitar combo, but no sax…Hutch on
+vibes instead with Grant Green, and it works! Has a good Bossa Nova tune
+(Latona). Great tunes. GG’s guitar is really nicely recorded on this.
+It’s one of the nice surprises of the Tone Poet series.<br />
+</li>
+<li><span id="bst-84267"></span>BST-84267: <strong>Duke Pearson, <em>The
+Right Touch</em></strong> (1967) - Great band, great arrangements. “My
+Love Waits” is a wonderful ballad. “Los Malos Hombres” cooks. “Scrap
+Iron” is a great blues featuring that big tenor from Stanley
+Turrentine.<br />
+</li>
+<li><span id="bst-84293"></span>BST-84293: <strong>Duke Pearson, <em>The
+Phantom</em></strong> (1968) - Featuring Bobby Hutcherson.<br />
+</li>
+<li><span id="bt-85133"></span>BT-85133: <strong>Michel Petrucciani,
+<em>Power of Three</em></strong> (1986) - I really want to like this
+album more than I do. The musicians are all great, but I need to spend
+more time listening to wrap my mind around it better. I’ll revisit this
+again. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/july-3-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-11441"></span>BST-11441: <strong>Ike Quebec, <em>The
+Complete Blue Note 45 Sessions</em></strong> (1959, 1960, 1962) - Three
+LPs worth of the 1959-1962 sessions originally cut for juke boxes. Lots
+of great shorter tunes here (i.e. juke box duration only).<br />
+</li>
+<li><span id="bst-84249"></span>BST-84249: <strong>Sam Rivers, <em>A New
+Conception</em></strong> (1966) - I like this album a lot, but since
+it’s all standards it’s just not as adventurous as his other BN titles;
+however, he does a hell of a job turning these standards around on their
+ends to inject his approach. Very Sam Rivers of him, and really well
+done! His tenor, soprano and flute are all great on this. This will grow
+on you. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/july-4-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84261"></span>BST-84261: <strong>Sam Rivers,
+<em>Dimensions and Extensions</em></strong> (1967) - Among the MMJ and
+Tone Poet Sam Rivers albums, this leans further to the avant-garde.
+Normally I dig that, but this is not a favorite of the Blue Note
+avant-garde titles, and I really like <em>Contours</em> and <em>Fuchsia
+Swing Song</em> better. I need to revisit this. It might just take more
+plays before I fully appreciate it. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/september-4-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84158"></span>BST 84158: <strong>Freddie Roach,
+<em>Good Move</em></strong> (1963) - Decent 60s organ combo with some
+good tunes. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/december-6-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bn-1558"></span>BN-1558: <strong>Sonny Rollins, <em>Vol.
+2</em></strong> (1957) - Not my favorite of his Blue Note titles, but
+still worth having. See Syd Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/september-4-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="b0032260-01"></span>B0032260-01: <strong>John Scofield
+&amp; Pat Metheny, <em>I Can See Your House From Here</em></strong>
+(1993) - I run hot and cold with this. The style isn’t always my thing.
+Love “Message To My Friend” on side two. Steve Swallow on bass is a nice
+bonus. This is probably great for fans of the style/genre.<br />
+</li>
+<li><span id="b0033844-01"></span>B0033844-01: <strong>ScoLoHoFo,
+<em>Oh!</em></strong> (2002) - John Scofield, Joe Lovano, Dave Holland,
+Al Foster - some of the material on this is really great, some of it
+doesn’t make me as enthusiastic. This could be a killer album if it were
+one LP with the best cuts.<br />
+</li>
+<li><span id="bn-81589"></span>BN-81589: <strong>Horace Silver,
+<em>Further Explorations</em></strong> (1958) - This is an OK late 50s
+quintet bop session, but little about it really stands out to me. Side
+two is much better.<br />
+</li>
+<li><span id="bst-84110"></span>BST-84110: <strong>Horace Silver,
+<em>The Tokyo Blues</em></strong> (1962) - This is a solid Horace Silver
+session, with contributions from everyone worth enjoying, but it’s not
+up to par with his best albums. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/august-1-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84131"></span>BST-84131: <strong>Horace Silver,
+<em>Silver’s Serenade</em></strong> (1963) - Good session with Blue
+Mitchell, et al. but not my favorite among Horace Silver albums. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/138672096/april-5-2024"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84011"></span>BST-84011: <strong>Jimmy Smith, <em>The
+Sermon</em></strong> (1957, 1958) - A classic of the organ jazz genre,
+with a great lineup. The side-long title track is the highlight. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/november-6-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84164"></span>BST-84164: <strong>Jimmy Smith,
+<em>Prayer Meetin’</em></strong> (1963) - Very good organ/sax/guitar
+combo session. Stanley Turrentine on tenor.<br />
+</li>
+<li><span id="st-84065"></span>ST-84065: <strong>Stanley Turrentine,
+<em>Comin’ Your Way</em></strong> (1961) - Another great session with
+Tommy, and the Horace Parlan Trio as rhythm section<br />
+</li>
+<li><span id="bst-84424"></span>BST:84424: <strong>Stanley Turrentine,
+<em>ZT’s Blues</em></strong> (1961) - This is a solid Stanley Turrentine
+session, with Grant Green and other greats.<br />
+</li>
+<li><span id="bst-84096"></span>BST-84096: <strong>Stanley Turrentine,
+<em>That’s Where It’s At</em></strong> (1962) - Les McCann is great on
+piano. Starts strong with “Smile, Stacey.” This is maybe an essential.
+Reevaluate another time.<br />
+</li>
+<li><span id="lt-1037"></span>LT-1037: <strong>Stanley Turrentine,
+<em>In Memory Of</em></strong> (1964) - Solid blowing session with Blue
+Mitchell and Curtis Fuller. Nothing to dislike here. Other Turrentine
+titles are better, but this keeps growing on me. See Syd Schwartz’s
+<em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/151423386/october-3-2025"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-1075"></span>BST-1075: <strong>Stanley Turrentine,
+<em>Mr. Natural</em></strong> (1964) - Outstanding lineup and great
+playing, but the tunes aren’t as inspired as on other great ST
+titles.<br />
+</li>
+<li><span id="bst-84240"></span>BST-84240: <strong>Stanley Turrentine,
+<em>Rough &amp; Tumble</em></strong> (1966) - Good but less exciting
+than other titles<br />
+</li>
+<li><span id="bst-84275"></span>BST-84275: <strong>McCoy Tyner,
+<em>Tender Moments</em></strong> (1968) - Nonet with a great line-up and
+great performances. Not essential, but strong keeper.<br />
+</li>
+<li><span id="bst-84307"></span>BST-84307: <strong>McCoy Tyner, <em>Time
+for Tyner</em></strong> (1968) - Excellent playing from Tyner, Hutch, et
+al., but it’s not one of my favorite Tyner BNs.<br />
+</li>
+<li><span id="bn-la223-g"></span>BN-LA223-G: <strong>McCoy Tyner,
+<em>Asante</em></strong> (1970) - This is a great later Blue Note and a
+terrific preview of what was to come with the great 70s Milestone
+albums. Tyner fans will want this. See Syd Schwartz’s <em>Jazz &amp;
+Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/may-1-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="bst-84138"></span>BST-84138: <strong>Harold Vick,
+<em>Steppin’ Out</em></strong> (1963) - Really nice example of 60s
+organ/tenor/guitar sessions. Great line-up with great playing including
+Grant Green and Blue Mitchell. It’s worth having if you like the genre,
+but misses being special.<br />
+</li>
+<li><span id="bst-84274"></span>BST-84274: <strong>Tyrone Washington,
+<em>Natural Essence</em></strong> (1967) - This is a good session that’s
+a bit on the outside, but not as good as other great BN avant-garde
+titles of the era. Worth getting but not an essential title. See Syd
+Schwartz’s <em>Jazz &amp; Coffee</em> <a
+href="https://jazzandcoffee.substack.com/i/178500498/january-2-2026"
+target="_blank" rel="noopener">comments</a>.</li>
+<li><span id="st-84068"></span>ST-84068: <strong>Baby Face Willette,
+<em>Face to Face</em></strong> (1961) - Good organ/tenor/guitar session,
+with Grant Green. Pretty good example of the genre, but not one of BN’s
+great albums. Everyone has good solo moments here and there.<br />
+</li>
+<li><span id="pj-61"></span>PJ-61: <strong>Gerald Wilson, <em>Moment of
+Truth</em></strong> (1962) - Good big band session with great players,
+great charts and great tunes. This is worth having…oh, and it has Joe
+Pass solos! Always a bonus, and is mostly what makes it special for me.
+Almost essential.<br />
+</li>
+<li><span id="b0029414-01"></span>B0029414-01: <strong>Cassandra Wilson,
+<em>Glamoured</em></strong> (2002, 2003) - Good modern vocal jazz album,
+with great instrumental backup. Mastering and sound quality are
+excellent. I think this would have been better as a single LP with the
+best tracks.<br />
+</li>
+<li><span id="bst-84270"></span>BST-84270: <strong>Jack Wilson,
+<em>Easterly Winds</em></strong> (1967) - Good hard bop blowing session
+with Lee Morgan and Jackie McLean. Nothing adventurous but good tunes
+and performances.<br />
+</li>
+</ul>
+</details>
+<h1 id="appendices">Appendices</h1>
+<h2
+id="syd-schwartzs-jazz-coffee-annual-guides-to-the-new-tone-poet-releases">Syd
+Schwartz’s <a href="https://jazzandcoffee.substack.com" target="_blank"
+rel="noopener"><em>Jazz &amp; Coffee</em></a> annual guides to the new
+Tone Poet releases</h2>
+<ul>
+<li>2027: <em><a
+href="https://jazzandcoffee.substack.com/p/blue-notes-2027-tone-poets-an-annotated"
+target="_blank" rel="noopener">Blue Note’s 2027 Tone Poets: An Annotated
+Guide</a></em>, “Blue Note’s Vault Parole Board Met. Find an ATM”<br />
+</li>
+<li>2026: <em><a
+href="https://jazzandcoffee.substack.com/p/so-many-tone-poets-so-little-ikea"
+target="_blank" rel="noopener">So Many Tone Poets, So Little
+IKEA</a></em>, “How Many Kallax Will You Need?”<br />
+</li>
+<li>2025: <em><a
+href="https://jazzandcoffee.substack.com/p/the-2025-annotated-blue-note-tone"
+target="_blank" rel="noopener">The 2025 Annotated Blue Note Tone Poet
+Release Schedule</a></em>, “How Do You Plan On Sneaking All These GREAT
+Records Into Your House?”<br />
+</li>
+<li>2024: <em><a
+href="https://jazzandcoffee.substack.com/p/blue-note-tone-poet-2024-release"
+target="_blank" rel="noopener">Blue Note Tone Poet 2024 Release
+Schedule</a></em>, “Fan requests, overlooked gems, and rarities
+galore!”</li>
+</ul>
+<h2 id="tone-poet-society-exclusives-9">Tone Poet Society Exclusives
+(9)</h2>
+<details class="collapsible appendix-section"><summary>Quarterly releases available to Tone Poet Society members only. They
+are limited to 1000 numbered copies, and include an extra session photo
+insert.</summary>
+<ul>
+<li><a href="#bst-84018">Q1-25: Walter Davis, Jr, <em>Davis
+Cup</em></a></li>
+<li><a href="#bst-84066">Q2-25: Lou Donaldson, <em>Here
+’Tis</em></a></li>
+<li><a href="#bst-84258-1">Q3-25: Donald Byrd,
+<em>Blackjack</em></a></li>
+<li><a href="#bst-84361">Q4-25: Elvin Jones, <em>Coalition</em></a></li>
+<li><a href="#bst-84257">Q1-26: Blue Mitchell, <em>Boss
+Horn</em></a></li>
+<li><a href="#bn-1545">Q2-26: Lou Donaldson, <em>Wailing With
+Lou</em></a></li>
+<li><a href="#bn-1584">Q3-26: Louis Smith, <em>Here Comes Louis
+Smith</em></a></li>
+<li><a href="#bst-84424">Q4-26: Stanley Turrentine, <em>ZT’s
+Blues</em></a></li>
+<li><a href="#bst-84139">Q1-27: Grant Green, <em>Am I Blue</em></a></li>
+</ul>
+</details>
+<h2 id="special-releases-12">Special Releases (12)</h2>
+<details class="collapsible appendix-section"><summary>These are separate from the monthly schedule of two single LP
+releases, and are not included in the Tone Poet Society subscriptions.
+They do not release on any regular schedule, and appear throughout the
+year.</summary>
+<ul>
+<li><a href="#bst-84021">Kenny Burrell, <em>On View At The Five Spot
+Café: The Complete Masters</em> (3-LP)</a></li>
+<li><a href="#bst-84384">Sonny Clark, <em>The Art of the Trio</em>
+(2-LP)</a></li>
+<li><a href="#w762">Nat King Cole, <em>After Midnight: The Complete
+Sessions</em></a></li>
+<li><details class="collapsible"><summary>Ornette Coleman, <em>Round Trip</em> (6 boxed albums, 5 leader dates,
+plus one Jackie McLean)</summary>
+<ul>
+<li><a href="#bst-84224">BST-84224: Ornette Coleman, <em>At the “Golden
+Circle,” Stockholm, Volume One</em> (1965)</a></li>
+<li><a href="#bst-84225">BST-84225: Ornette Coleman, <em>At the “Golden
+Circle”, Stockholm, Volume Two</em> (1965)</a></li>
+<li><a href="#bst-84246">BST-84246: Ornette Coleman, <em>The Empty
+Foxhole</em> (1966)</a></li>
+<li><a href="#bst-84262">BST-84262: Jackie McLean, <em>New and Old
+Gospel</em> (1967)</a></li>
+<li><a href="#bst-84287">BST-84287: Ornette Coleman, <em>New York is
+Now</em> (1968)</a></li>
+<li><a href="#bst-84356">BST-84356: Ornette Coleman, <em>Love Call</em>
+(1968)</a> :::</li>
+</ul>
+</details></li>
+<li><a href="#blp-1577">John Coltrane, <em>Blue Train</em> [mono
+master]</a></li>
+<li><a href="#blp-1577">John Coltrane, <em>Blue Train: The Complete
+Masters</em> [stereo masters] (2-LP)</a></li>
+<li><a href="#t762">Miles Davis, <em>Birth of the Cool</em></a></li>
+<li><a href="#blp-1524">Kenny Dorham, <em>The Complete ’Round About
+Midnight at the Cafe Bohemia</em></a></li>
+<li><a href="#bst-11441">Ike Quebec, <em>The Complete Blue Note 45
+Sessions</em> (3-LP)</a></li>
+<li><a href="#bn-1581">Sonny Rollins, <em>A Night at the Village
+Vanguard: The Complete Masters</em> (3-LP)</a></li>
+<li><a href="#w581">Frank Sinatra, <em>In the Wee Small
+Hours</em></a></li>
+<li><a href="#w653">Frank Sinatra, <em>Songs for Swingin’
+Lovers</em></a></li>
+</ul>
+</details>
+<h2 id="the-capitol-phono-reels-4">The Capitol Phono Reels (4)</h2>
+<details class="collapsible appendix-section"><summary>When Capitol recorded these titles they ran two tape machines. The
+masters for these Tone Poet reissues were assembled for the first time
+from Capitol phono reels recorded on the backup tape machine. They were
+never used previously.</summary>
+<ul>
+<li><a href="#w762">Nat King Cole, <em>After Midnight: The Complete
+Sessions</em></a></li>
+<li><a href="#t762">Miles Davis, <em>Birth of the Cool</em></a></li>
+<li><a href="#w581">Frank Sinatra, <em>In the Wee Small
+Hours</em></a></li>
+<li><a href="#w653">Frank Sinatra, <em>Songs for Swingin’
+Lovers</em></a></li>
+</ul>
+</details>
+<h2 id="non-blue-note-label-titles-32">Non Blue Note label titles
+(32)</h2>
+<details class="collapsible appendix-section"><summary>Not all Tone Poet reissues are on the Blue Note Records label. These
+are the titles from other labels controlled by Capitol/Blue Note.</summary>
+<details class="collapsible"><summary>Capitol (5)</summary>
+<ul>
+<li><a href="#t742">Serge Chaloff, <em>Blue Serge</em></a></li>
+<li><a href="#w762">Nat King Cole, <em>After Midnight: The Complete
+Sessions</em></a></li>
+<li><a href="#t762">Miles Davis, <em>Birth of the Cool</em></a></li>
+<li><a href="#w581">Frank Sinatra, <em>In the Wee Small
+Hours</em></a></li>
+<li><a href="#w653">Frank Sinatra, <em>Songs for Swingin’
+Lovers</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Intro (1)</summary>
+<ul>
+<li><a href="#ilp-606">Art Pepper, <em>Modern Art</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Jazz West (1)</summary>
+<ul>
+<li><a href="#jwlp-8">Lawrence Marable, <em>Tenorman</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Pacific Jazz (15)</summary>
+<ul>
+<li><a href="#pj-19">Curtis Amy &amp; Frank Butler, <em>Groovin’
+Blue</em></a></li>
+<li><a href="#stereo-62">Curtis Amy, <em>Tippin’ On
+Through</em></a></li>
+<li><a href="#st-70">Curtis Amy/Dupree Bolton, <em>Katanga</em></a></li>
+<li><a href="#pj-1222">Chet Baker, <em>Sings</em></a></li>
+<li><a href="#pj-1202">Chet Baker, <em>Sings and Plays</em></a></li>
+<li><a href="#pj-18">Chet Baker, Art Pepper, <em>Pictures of
+Heath</em></a></li>
+<li><a href="#st-11">Kenny Dorham &amp; Jackie McLean, <em>Inta
+Somethin’</em></a></li>
+<li><a href="#pj-14">Teddy Edwards, <em>Sunset Eyes</em></a></li>
+<li><a href="#st-20119">Booker Ervin, <em>Structurally
+Sound</em></a></li>
+<li><a href="#pj-1209"><em>Chico Hamilton Quintet featuring Buddy
+Collette</em></a></li>
+<li><a href="#st-27">Jazz Crusaders, <em>Freedom Sound</em></a></li>
+<li><a href="#st-29"><em>The Remarkable Carmell Jones</em></a></li>
+<li><a href="#st-10">Modest Jazz Trio, <em>Good Friday
+Blues</em></a></li>
+<li><a href="#st-85">Joe Pass, <em>Django</em></a></li>
+<li><a href="#pj-61">Gerald Wilson, <em>Moment of Truth</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Solid State (1)</summary>
+<ul>
+<li><a href="#ss18039">Chick Corea, <em>Now He Sings, Now He
+Sobs</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Transition (3)</summary>
+<ul>
+<li><a href="#trlp-17">Donald Byrd, <em>Byrd Blows on Beacon
+Hill</em></a></li>
+<li><a href="#trlp4">Donald Byrd, <em>Byrd’s Eye View</em></a></li>
+<li><a href="#trlp-20">Doug Watkins, <em>Watkins At Large</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>United Artists (2)</summary>
+<ul>
+<li><a href="#15017">Duke Ellington, <em>Money Jungle</em></a></li>
+<li><a href="#uas-5034"><em>Booker Little 4 &amp; Max
+Roach</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Workshop Jazz Records (1)</summary>
+<ul>
+<li><a href="#ws-219">Pepper Adams, <em>Pepper Adams Plays The
+Compositions Of Charles Mingus</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>World Pacific (3)</summary>
+<ul>
+<li><a href="#wp-1246">Gil Evans, <em>New Bottle Old Wine</em></a></li>
+<li><a href="#wp-1270">Gil Evans Orchestra, <em>Great Jazz
+Standards</em></a></li>
+<li><a href="#pjm-406">Lee Konitz, <em>Plays with the Gerry Mulligan
+Quartet</em></a></li>
+</ul>
+</details>
+</details>
+<h2 id="digitally-recorded-titles-6">Digitally-recorded titles (6)</h2>
+<details class="collapsible appendix-section"><summary>The majority of the Tone Poet releases were recorded analog, and are
+mastered without any digital steps from the original analog tapes. The
+exceptions are these digitally-recorded titles, so they are mastered
+from digital sources.</summary>
+<ul>
+<li><a href="#b0038167">Jonathan Blake, <em>Homeward Bound</em></a></li>
+<li><a href="#bt-85123">Joe Henderson, <em>State of the Tenor, Volume
+One</em></a></li>
+<li><a href="#bt-85126">Joe Henderson, <em>State of the Tenor, Volume
+Two</em></a></li>
+<li><a href="#b003313501">Charles Lloyd, <em>Tone Poem</em></a></li>
+<li><a href="#b0032260-01">John Scofield &amp; Pat Metheny, <em>I Can
+See Your House From Here</em></a></li>
+<li><a href="#b0031476-01">Dr. Lonnie Smith, <em>All In My
+Mind</em></a></li>
+</ul>
+</details>
+<h2 id="mono-titles-28">Mono titles (28)</h2>
+<details class="collapsible appendix-section"><summary>These are the Tone Poets that were originally recorded in monaural
+sound, and reissued in mono. These really make having a true mono
+cartridge worthwhile.</summary>
+<ul>
+<li><a href="#pj-1222">Chet Baker, <em>Sings</em></a></li>
+<li><a href="#pj-1202">Chet Baker, <em>Sings and Plays</em></a></li>
+<li><a href="#pj-18">Chet Baker Art Pepper, <em>Pictures of
+Heath</em></a></li>
+<li><a href="#bn-1523">Kenny Burrell, <em>Introducing Kenny
+Burrell</em></a></li>
+<li><a href="#bn-1543">Kenny Burrell, s/t (BN 1543)</a></li>
+<li><a href="#bn-3052">Kenny Burrell, <em>KB Blues</em></a></li>
+<li><a href="#trlp-17">Donald Byrd, <em>Byrd Blows on Beacon
+Hill</em></a></li>
+<li><a href="#trlp4">Donald Byrd, <em>Byrd’s Eye View</em></a></li>
+<li><a href="#t742">Serge Chaloff, <em>Blue Serge</em></a></li>
+<li><a href="#w762">Nat King Cole, <em>After Midnight: The Complete
+Sessions</em></a></li>
+<li><a href="#blp-1577">John Coltrane, <em>Blue Train</em></a></li>
+<li><a href="#t762">Miles Davis, <em>Birth of the Cool</em></a></li>
+<li><a href="#bn-1545">Lou Donaldson, <em>Wailing With Lou</em></a></li>
+<li><a href="#blp-1524">Kenny Dorham, <em>The Complete</em> <em>Round
+Midnight at the Cafe Bohemia</em></a></li>
+<li><a href="#pj-14">Teddy Edwards, <em>Sunset Eyes</em></a></li>
+<li><a href="#bn-1587">Bennie Green, <em>Back On The Scene</em></a></li>
+<li><a href="#pj-1209">Chico Hamilton Quintet, <em>Featuring Buddy
+Collett</em></a></li>
+<li><a href="#pjm-406">Lee Konitz, <em>Plays with the Gerry Mulligan
+Quartet</em></a></li>
+<li><a href="#jwlp-8">Lawrence Marable, <em>Tenorman</em></a></li>
+<li><a href="#bn-1560">Hank Mobley Sextet, <em>Hank</em></a></li>
+<li><a href="#blp-1519"><em>Herbie Nichols Trio</em></a></li>
+<li><a href="#ilp-606">Art Pepper, <em>Modern Art</em></a></li>
+<li><a href="#bn-1581">Sonny Rollins, <em>A Night at the Village
+Vanguard: The Complete Masters</em></a></li>
+<li><a href="#bn-1558">Sonny Rollins, <em>Vol. 2</em></a></li>
+<li><a href="#w581">Frank Sinatra, <em>In the Wee Small
+Hours</em></a></li>
+<li><a href="#w653">Frank Sinatra, <em>Songs for Swingin’
+Lovers</em></a></li>
+<li><a href="#bn-1584">Louis Smith, <em>Here Comes Louis
+Smith</em></a></li>
+<li><a href="#trlp-20">Doug Watkins, <em>Watkins At Large</em></a></li>
+</ul>
+</details>
+<h2 id="additional-liner-notes-37">Additional Liner Notes (37)</h2>
+<details class="collapsible appendix-section"><summary>These releases have newly commissioned liner notes and essays, in
+addition to the original notes printed on jackets. They are organized by
+author.</summary>
+<details class="collapsible"><summary>Thomas Conrad (14)</summary>
+<ul>
+<li><a href="#pj-19">Curtis Amy &amp; Frank Butler, <em>Groovin’
+Blue</em></a></li>
+<li><a href="#st-70">Curtis Amy/Dupree Bolton, <em>Katanga</em></a></li>
+<li><a href="#pj-1202">Chet Baker, <em>Sings and Plays</em></a></li>
+<li><a href="#pj-18">Chet Baker Art Pepper Sextet, <em>Picture of
+Heath</em></a></li>
+<li><details class="collapsible"><summary>Ornette Coleman, <em>Round Trip</em> (box collection of all six BN
+titles)</summary>
+<ul>
+<li><a href="#bst-84224">BST-84224: Ornette Coleman, <em>At the “Golden
+Circle,” Stockholm, Volume One</em> (1965)</a></li>
+<li><a href="#bst-84225">BST-84225: Ornette Coleman, <em>At the “Golden
+Circle”, Stockholm, Volume Two</em> (1965)</a></li>
+<li><a href="#bst-84246">BST-84246: Ornette Coleman, <em>The Empty
+Foxhole</em> (1966)</a></li>
+<li><a href="#bst-84262">BST-84262: Jackie McLean, <em>New and Old
+Gospel</em> (1967)</a></li>
+<li><a href="#bst-84287">BST-84287: Ornette Coleman, <em>New York is
+Now</em> (1968)</a></li>
+<li><a href="#bst-84356">BST-84356: Ornette Coleman, <em>Love Call</em>
+(1968)</a> :::</li>
+</ul>
+</details></li>
+<li><a href="#st-11">Kenny Dorham/Jackie McLean, <em>Inta
+Somethin’</em></a></li>
+<li><a href="#pj-14">Teddy Edwards, <em>Sunset Eyes</em></a></li>
+<li><a href="#st-20119">Booker Ervin, <em>Structurally
+Sound</em></a></li>
+<li><a href="#wp-1270">Gil Evans, <em>Great Jazz Standards</em></a></li>
+<li><a href="#st-29">Carmell Jones, <em>The Remarkable Carmel
+Jones</em></a></li>
+<li><a href="#uas-5034"><em>Booker Little 4 &amp; Max
+Roach</em></a></li>
+<li><a href="#st-10">Modest Jazz Trio, <em>Good Friday
+Blues</em></a></li>
+<li><a href="#st-85">Joe Pass, <em>For Django</em></a></li>
+<li><a href="#pj-61">Gerald Wilson, <em>Moment of Truth</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Michael Cuscuna (3)</summary>
+<ul>
+<li><a href="#trlp4">Donald Byrd, <em>Byrd’s Eye View</em></a></li>
+<li><a href="#trlp-17">Donald Byrd, <em>Byrd Blows on Beacon
+Hill</em></a></li>
+<li><a href="#trlp-20">Doug Watkins, <em>Watkins At Large</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Will Friedwald (1)</summary>
+<ul>
+<li><a href="#w762">Nat King Cole, <em>After Midnight: The Complete
+Sessions</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Ashley Kahn (1)</summary>
+<ul>
+<li><a href="#blp-1577">John Coltrane, <em>Blue Train: The Complete
+Masters</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Loren Schoenberg (1)</summary>
+<ul>
+<li><a href="#bst-11441">Ike Quebec, <em>The Complete Blue Note 45
+Sessions</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Syd Schwartz (15)</summary>
+<ul>
+<li><a href="#ws-219">Pepper Adams, <em>Pepper Adams Plays The
+Compositions Of Charles Mingus</em></a></li>
+<li><a href="#stereo-62">Curtis Amy, <em>Tippin’ On
+Through</em></a></li>
+<li><a href="#b0038167">Jonathan Blake, <em>Homeward Bound</em></a></li>
+<li><a href="#bst-84021">Kenny Burrell, <em>On View At The Five Spot
+Café: The Complete Masters</em></a></li>
+<li><a href="#bst-31975">Donald Byrd, <em>Kofi</em></a></li>
+<li><a href="#t742">Serge Chaloff, <em>Blue Serge</em></a></li>
+<li><a href="#blp-1524">Kenny Dorham, <em>Round Midnight at the Cafe
+Bohemia</em></a></li>
+<li><a href="#pj-1209">Chico Hamilton Quintet, <em>Featuring Buddy
+Collett</em></a></li>
+<li><a href="#st-27">Jazz Crusaders, <em>Freedom Sound</em></a></li>
+<li><a href="#jwlp-8">Lawrence Marable, <em>Tenorman</em></a></li>
+<li><a href="#ilp-606">Art Pepper, <em>Modern Art</em></a></li>
+<li><a href="#bt-85133">Michel Petrucciani, <em>Power of
+Three</em></a></li>
+<li><a href="#bst-84006">Dizzy Reece, <em>Blues In Trinity</em></a></li>
+<li><a href="#bst-84363">Wayne Shorter, <em>Odyssey of
+Iska</em></a></li>
+<li><a href="#bn-la223-g">McCoy Tyner, <em>Asante</em></a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Ben Sidran and Bob Porter, Syd Schwartz (1)</summary>
+<ul>
+<li><a href="#bst-84384">Sonny Clark, <em>The Art of the Trio</em>
+(booklet, original notes from the Japanese releases, jacket notes by
+Syd)</a></li>
+</ul>
+</details>
+<details class="collapsible"><summary>Various authors (1)</summary>
+<ul>
+<li><a href="#bn-1581">Sonny Rollins, <em>A Night at the Village
+Vanguard: The Complete Masters</em></a></li>
+</ul>
+</details>
+</details>
+<h2 id="tone-poet-releases-by-year">Tone Poet Releases by year</h2>
+<p>Visit Discogs if you want to know when Tone Poet reissues were
+released (as opposed to recorded):<br />
+<a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2019"
+target="_blank" rel="noopener">2019</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2020"
+target="_blank" rel="noopener">2020</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2021"
+target="_blank" rel="noopener">2021</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2022"
+target="_blank" rel="noopener">2022</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2023"
+target="_blank" rel="noopener">2023</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2024"
+target="_blank" rel="noopener">2024</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2025"
+target="_blank" rel="noopener">2025</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2026"
+target="_blank" rel="noopener">2026</a> · <a
+href="https://www.discogs.com/label/1593136-Blue-Note-Tone-Poet-Series?year=2027"
+target="_blank" rel="noopener">2027</a></p>
+<h2 id="errata">Errata</h2>
+<details class="collapsible appendix-section"><summary>Those pesky mistakes, glitches and oopsies…</summary>
+<ul>
+<li>Chet Baker, <em>Sings</em> - Spine says Blue Note <em>Stereo,</em>
+and label has ST prefix, but it’s really a mono recording.</li>
+<li>Kenny Burrell, <em>s/t</em> BN 1543 - Label erroneously has 1523,
+which is a different release (<em>Introducing Kenny Burrell</em>).<br />
+</li>
+<li>Bobby Hutcherson, <em>Montara</em> - Not exactly an erratum, but the
+tapes were damaged and the Tone Poet reissue uses metalwork from the VMP
+Series.<br />
+</li>
+<li>Bobby Hutcherson, <em>Total Eclipse</em> - The hype sticker states
+this is recorded by Rudy van Gelder, but it’s actually recorded by
+George Sawtelle. The jacket has the correct attribution.</li>
+<li>Cliff Jordan, BN 1565 - Jacket and labels say mono, but it’s
+stereo.<br />
+</li>
+<li>Jackie McLean, <em>Vertigo</em> - The front cover lists Kenny
+Dorham, Sonny Clark and Billy Higgins, who did not perform on these
+recordings. Walter Davis Jr., Paul Chambers and Pete La Roca, who
+performed on these recordings, are not listed. The back cover is
+correct. Joe notes they used the CD cover and realized it also had 3
+extra tracks using players who are not on the LP…..but it was already
+shipping and too late to change.<br />
+</li>
+</ul>
+</details>
+  <!-- Print button: sits to the left of the theme toggle. Calls
+       window.print(); the print handler below also covers the browser's own
+       Print command (Cmd-P / menu). Revealed by JS only (the .ready
+       class), like the theme toggle. -->
+  <button id="print-button" type="button" aria-label="Print this page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  </button>
+  <!-- Dark-mode toggle: revealed by JS only (the .ready class), so readers
+       without JS keep the automatic prefers-color-scheme behavior and never
+       see a dead button. The icon shows the mode you would switch TO —
+       moon in light mode, sun in dark mode. -->
+  <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+  </button>
+  <!-- Email button: rightmost of the three fixed top-right buttons
+       (print, theme toggle, email). A mailto link, so it works with no
+       JS — unlike the other two it is visible without the .ready class.
+       The subject is pre-populated ("Complete Tone Poet Notes"; spaces
+       percent-encoded). The offset chain lives in style.css: each
+       button's right = the one to its right + 2.4rem width + 0.5rem gap. -->
+  <a id="email-button" href="mailto:coda-79.unbound@icloud.com?subject=Complete%20Tone%20Poet%20Notes" aria-label="Email the author">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+  </a>
+  <!-- Floating TOC menu: the hamburger button sits top-left, the mirror
+       of the top-right button cluster (which stay put). Fully usable
+       without JS — native <details> open/close, a build-time clone of
+       the inline TOC (inserted by build.sh), and the top row's plain
+       "#" anchor — so it works in viewers that never run scripts too
+       (the maintainer's iPhone Files/Quick Look review path). The
+       script only adds polish: .ready reveals the separator and the
+       action items (JS-only features), the top row smooth-scrolls, and
+       the menu closes after a link click, an action, or an outside
+       click. -->
+  <details id="toc-menu">
+    <summary aria-label="Table of contents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </summary>
+    <div class="toc-menu-panel">
+      <!-- The top row is a plain anchor: with JS it smooth-scrolls to
+           the top of the page; without JS the bare "#" jump does the
+           job. build.sh inserts a clone of the inline #TOC list
+           between it and the separator (one source of truth — the
+           menu cannot drift from the TOC); below the separator the
+           action items mirror the three fixed top-right buttons
+           (print, dark-mode toggle, email) and are revealed by JS
+           (.ready — they are JS-only features). The theme item's
+           label tracks the toggle button's data-mode. -->
+      <ul class="toc-menu-top">
+        <li><a href="#" id="toc-top-item">↑ Top</a></li>
+      </ul>
+      <ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#the-tone-poet-catalog">The Tone Poet Catalog</a>
+<ul>
+<li><a href="#special-mention-7">Special Mention (7)</a></li>
+<li><a href="#the-gems-20">The Gems (20)</a></li>
+<li><a href="#essentials-52">Essentials (52)</a></li>
+<li><a href="#everything-else-106">Everything else (106)</a></li>
+</ul></li>
+<li><details class="collapsible"><summary>Appendices</summary>
+<ul>
+<li><a
+href="#syd-schwartzs-jazz-coffee-annual-guides-to-the-new-tone-poet-releases">Syd
+Schwartz’s <span target="_blank" rel="noopener"><em>Jazz &amp;
+Coffee</em></span> annual guides to the new Tone Poet releases</a></li>
+<li><a href="#tone-poet-society-exclusives-9">Tone Poet Society
+Exclusives (9)</a></li>
+<li><a href="#special-releases-12">Special Releases (12)</a></li>
+<li><a href="#the-capitol-phono-reels-4">The Capitol Phono Reels
+(4)</a></li>
+<li><a href="#non-blue-note-label-titles-32">Non Blue Note label titles
+(32)</a></li>
+<li><a href="#digitally-recorded-titles-6">Digitally-recorded titles
+(6)</a></li>
+<li><a href="#mono-titles-28">Mono titles (28)</a></li>
+<li><a href="#additional-liner-notes-37">Additional Liner Notes
+(37)</a></li>
+<li><a href="#tone-poet-releases-by-year">Tone Poet Releases by
+year</a></li>
+<li><a href="#errata">Errata</a></li>
+</ul>
+</details></li>
+</ul>
+      <hr class="toc-menu-sep" aria-hidden="true" />
+      <ul class="toc-menu-actions">
+        <li><button type="button" id="toc-theme-item">Switch to dark mode</button></li>
+        <li><button type="button" id="toc-print-item">Print this page</button></li>
+        <li><a href="mailto:coda-79.unbound@icloud.com?subject=Complete%20Tone%20Poet%20Notes">Email the author</a></li>
+      </ul>
+    </div>
+  </details>
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      var root = document.documentElement;
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      function stored() {
+        try { return localStorage.getItem("theme"); } catch (e) { return null; }
+      }
+      function effective() {
+        var t = stored();
+        if (t === "dark" || t === "light") return t;
+        return mq.matches ? "dark" : "light";
+      }
+      function paint() {
+        var mode = effective();
+        btn.setAttribute("data-mode", mode);
+        btn.setAttribute(
+          "aria-label",
+          mode === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+        btn.classList.add("ready");
+      }
+      btn.addEventListener("click", function () {
+        var next = effective() === "dark" ? "light" : "dark";
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        root.setAttribute("data-theme", next);
+        paint();
+      });
+      // With no explicit choice stored, keep the icon in step with the OS.
+      var onChange = function () { if (!stored()) paint(); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+      paint();
+    })();
+  </script>
+  <script>
+    // Print support: before printing, open every collapsible <details> and
+    // force the light palette, then restore the reader's state afterwards.
+    // Covers the print button AND the browser's own Print command (Cmd-P /
+    // menu). matchMedia('print') is the fallback for engines that don't fire
+    // beforeprint/afterprint (older Safari); the `saved` guard keeps the two
+    // paths from double-firing.
+    (function () {
+      var btn = document.getElementById("print-button");
+      if (btn) {
+        btn.addEventListener("click", function () { window.print(); });
+        btn.classList.add("ready");
+      }
+      var details = document.querySelectorAll("details.collapsible");
+      var root = document.documentElement;
+      var saved = null;      // array of open-state booleans; non-null = printing
+      var savedTheme = null; // data-theme attribute value before print (or null)
+      function enterPrint() {
+        if (saved) return;
+        saved = [];
+        for (var i = 0; i < details.length; i++) {
+          saved.push(details[i].open);
+          details[i].open = true;
+        }
+        savedTheme = root.getAttribute("data-theme");
+        root.setAttribute("data-theme", "light");
+      }
+      function exitPrint() {
+        if (!saved) return;
+        for (var i = 0; i < details.length; i++) details[i].open = saved[i];
+        if (savedTheme === null) root.removeAttribute("data-theme");
+        else root.setAttribute("data-theme", savedTheme);
+        saved = null;
+      }
+      window.addEventListener("beforeprint", enterPrint);
+      window.addEventListener("afterprint", exitPrint);
+      var mq = window.matchMedia("print");
+      var onMQ = function (e) { if (e.matches) enterPrint(); else exitPrint(); };
+      if (mq.addEventListener) mq.addEventListener("change", onMQ);
+      else if (mq.addListener) mq.addListener(onMQ);
+    })();
+  </script>
+  <script>
+    // Floating TOC menu: the panel's TOC clone and the top row are
+    // plain HTML (build.sh inserts the clone at build time), and
+    // open/close is native <details> — the menu works with JS off, in
+    // viewers that never run scripts (iOS Files/Quick Look). The
+    // script adds only the polish: .ready reveals the separator and
+    // the action items (JS-only features — no dead buttons without
+    // JS), the top row smooth-scrolls to the top of the page (the
+    // anchor's plain "#" jump is the no-JS fallback; reduced motion
+    // gets the instant jump), and the menu closes after following a
+    // link, choosing an action, or clicking outside. The action items
+    // mirror the three fixed top-right buttons (which stay put): the
+    // theme item delegates to the real toggle button and its label
+    // tracks the button's data-mode (load, click, and OS change all
+    // covered); print calls window.print() like the fixed button;
+    // email is a plain mailto link.
+    (function () {
+      var menu = document.getElementById("toc-menu");
+      if (!menu) return;
+      menu.classList.add("ready");
+      var panel = menu.querySelector(".toc-menu-panel");
+
+      panel.addEventListener("click", function (e) {
+        if (e.target.closest("a, button")) menu.removeAttribute("open");
+      });
+      document.addEventListener("click", function (e) {
+        if (!menu.contains(e.target)) menu.removeAttribute("open");
+      });
+
+      var topItem = document.getElementById("toc-top-item");
+      if (topItem) {
+        topItem.addEventListener("click", function (e) {
+          e.preventDefault();
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+          window.scrollTo({
+            top: 0,
+            behavior: reduce.matches ? "auto" : "smooth",
+          });
+        });
+      }
+
+      var themeBtn = document.getElementById("theme-toggle");
+      var themeItem = document.getElementById("toc-theme-item");
+      function syncThemeLabel() {
+        if (!themeItem || !themeBtn) return;
+        var mode = themeBtn.getAttribute("data-mode");
+        themeItem.textContent =
+          mode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      }
+      if (themeBtn && themeItem) {
+        themeItem.addEventListener("click", function () {
+          themeBtn.click();
+        });
+        if (window.MutationObserver) {
+          new MutationObserver(syncThemeLabel).observe(themeBtn, {
+            attributes: true,
+            attributeFilter: ["data-mode"],
+          });
+        }
+        syncThemeLabel();
+      }
+      var printItem = document.getElementById("toc-print-item");
+      if (printItem) {
+        printItem.addEventListener("click", function () {
+          window.print();
+        });
+      }
+    })();
+
+    // Email links: pre-populate the body with the URL the reader is
+    // actually using — the live site, a test site, or a local review
+    // copy — plus a note asking them to leave it in, so if a prototype
+    // URL ever escapes to the wild, the sender's mail tells us which
+    // build they saw. The handler rebuilds the href from the original
+    // attribute on every click (repeated clicks never stack bodies);
+    // without JS the plain mailto still works — subject only, no URL.
+    (function () {
+      var note =
+        "Please leave this URL in your message — it tells me which " +
+        "version of the page you’re using.";
+      var links = document.querySelectorAll('a[href^="mailto:"]');
+      links.forEach(function (a) {
+        var base = a.getAttribute("href");
+        a.addEventListener("click", function () {
+          var body =
+            window.location.href + "\r\n\r\n(" + note + ")\r\n\r\n";
+          a.setAttribute(
+            "href",
+            base +
+              (base.indexOf("?") < 0 ? "?" : "&") +
+              "body=" +
+              encodeURIComponent(body)
+          );
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

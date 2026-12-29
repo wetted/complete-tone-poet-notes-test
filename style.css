@@ -1,0 +1,982 @@
+/* ============================================================
+   The Complete Tone Poet Catalog Notes — web stylesheet
+   Tone Poet page blue (#0076d6) on warm cream paper, with a
+   late-night-club mode for dark-preferring readers and a manual
+   toggle button (top right) that overrides the system preference.
+   Blue Note theming: an accent bar across the top and oval
+   disc-dot section dividers echoing the Blue Note mark.
+   All-sans typography matching the Blue Note Tone Poet site:
+   body = Arial-first stack; headings/bold = Helvetica Neue LT
+   stack. No web fonts — everything resolves from the system.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark; /* UA chrome (scrollbars etc.) follows the OS
+                               scheme unless the toggle overrides it */
+  --blue: #0076d6;         /* Tone Poet page blue — matched from store.bluenote.com */
+  --link: #0066bb;         /* link text: the store blue darkened to clear WCAG AA
+                              (4.5:1) on both cream paper and recessed panels.
+                              Brand blue stays for headings, markers, borders. */
+  --blue-deep: #005aa3;    /* high-contrast variant: hover/active + selection */
+  --blue-visited: #4f6d8a; /* muted blue-grey for visited links (AA-safe) */
+  --paper: #faf6ee;        /* warm cream */
+  --panel: #f4efe2;        /* recessed panels (TOC) */
+  --ink: #1d1b18;
+  --muted: #6f6759;
+  --line: #e4ddcb;
+
+  /* Sans stacks from the Blue Note Tone Poet site:
+     body = Arial-first; headings/bold = Helvetica Neue LT first.
+     "Helvetica Neue LT Std" is spelled out at the front so machines
+     with it installed pick it up; beyond that the stacks fall back
+     exactly as the site's own do. */
+  --font-body: 'arial', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Helvetica Neue LT Std", helvetica-neue-lt, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* Dark palette, applied when the OS prefers dark and the reader has not
+   forced light, or when the toggle forces dark. The two blocks below are
+   deliberate duplicates — keep them in sync. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --blue: #66ace6;       /* lightened Tone Poet blue for dark paper */
+    --link: #66ace6;       /* dark-mode links: the lightened blue already clears AA */
+    --blue-deep: #97ccf7;  /* brightest variant for dark-mode headings/hover */
+    --blue-visited: #8fa9bf;
+    --paper: #17140f;      /* late-night club */
+    --panel: #211c15;
+    --ink: #ece5d6;
+    --muted: #a89f8d;
+    --line: #37312a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --blue: #66ace6;
+  --link: #66ace6;
+  --blue-deep: #97ccf7;
+  --blue-visited: #8fa9bf;
+  --paper: #17140f;
+  --panel: #211c15;
+  --ink: #ece5d6;
+  --muted: #a89f8d;
+  --line: #37312a;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 2.5rem 1.5rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  border-top: 6px solid var(--blue);
+}
+
+/* ---------- PROTOTYPE ONLY: Blue Note lockup inline with the title ----------
+   insert-toc.lua (enhancement 4) inlines blue-note-lockup.svg as the first
+   element of the H1, with fills switched to currentColor — so this block
+   only sizes it; the heading's own color (var(--blue)) recolors it in both
+   light and dark mode. The h1 becomes a flex row: logo left, title text to
+   its right, wrapping as needed. Delete this block, enhancement 4 in
+   insert-toc.lua, and the SVG when the prototype is rejected or replaced
+   by official art. */
+
+h1 {
+  display: flex;
+  align-items: baseline; /* the SVG's flex baseline is its bottom edge, so
+                            the oval's bottom seats on the title's
+                            alphabetic baseline */
+  gap: 0.45em;
+  margin-bottom: 0.9em; /* extra breathing room between the masthead and
+                           the date/colophon block that follows */
+}
+
+h1 svg.title-logo {
+  flex: 0 0 auto;
+  height: 1.7em;
+  width: auto;
+}
+
+/* Narrow screens: the flex h1 leaves the title text only the space the
+   logo doesn't use, and the text is an anonymous flex item that cannot
+   shrink below its min-content width (the longest word at 40px ~ 181px).
+   Below a ~456px viewport the title then overflows the page sideways
+   (measured 26 Dec 2026 at 390px: 57px of horizontal scroll). Stack the
+   logo above the title instead; the one-line layout is untouched at
+   30rem and wider, where the title still fits beside the logo. */
+@media (max-width: 30rem) {
+  h1 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3em;
+  }
+}
+
+/* Extra air between the date line and the colophon paragraph
+   (margin-top beats the h3's collapsed bottom margin) */
+h1 + h3 + p {
+  margin-top: 1.75em;
+}
+
+/* ---------- Headings: one sans family, store blue, initial caps ---------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--blue);
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0.6em 0 0.3em;
+}
+
+/* The date line directly under the main title */
+h1 + h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.9em;
+}
+
+/* The revision/copyright paragraph beneath the title block */
+h1 + h3 + p {
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 2.2em 0 0.8em;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid var(--blue);
+}
+
+/* Oval before each section heading — the wide-disc shape of the Blue
+   Note mark (≈1.7:1), in the section blue. Cap-height sized and
+   baseline-aligned (an inline-block's baseline is its bottom edge).
+   The maintainer's call 28 Dec 2026: the headers keep cap-height
+   discs even though the list bullets below stepped back to x-height
+   (cap height read too heavy at bullet scale). */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.2em;   /* 1.7:1, like the list bullets */
+  height: 0.71em; /* ≈ the cap height — em scales with the h2's own size */
+  border-radius: 50%;
+  background: var(--blue);
+  margin-right: 0.5em;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1.9em 0 0.6em;
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.6em 0 0.5em;
+}
+
+/* ---------- Table of contents ---------- */
+
+#TOC {
+  margin: 2.2em 0;
+  padding: 1.2em 1.6em 1.3em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+}
+
+#TOC h2 {
+  margin: 0 0 0.5em;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.25rem;
+}
+
+/* The TOC heading is a panel title, not a section banner — no oval. */
+#TOC h2::before {
+  content: none;
+}
+
+#TOC ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#TOC ul ul {
+  padding-left: 1.2em;
+  margin: 0.25em 0 0.4em;
+}
+
+#TOC li {
+  margin: 0.3em 0;
+}
+
+#TOC a {
+  text-decoration: none;
+}
+
+#TOC a:hover,
+#TOC a:focus {
+  text-decoration: underline;
+}
+
+/* Top-level entries in the heading stack; nested entries as body-font links */
+#TOC > ul > li > a,
+#TOC > ul > li > a:visited {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+}
+
+/* Compact seams. The catalog categories run at an h2 margin-top of
+   1.5em — about 30% less than the 2.2em default (28 Dec 2026: the
+   maintainer found the seams between the four categories still too
+   roomy at the default). The :not stops the rule at the Appendices
+   banner: the appendix h2s are later siblings of the catalog banner
+   too, and without it they would match both this rule and the one
+   below. The appendices themselves run at 1em, matching the
+   Appendices-banner → Appendix A gap. Every seam on the page is the
+   heading margin alone — the "↑ Top" back-to-top links that once sat
+   at section ends were removed 28 Dec 2026, replaced by the floating
+   TOC menu below. */
+#the-tone-poet-catalog ~ h2:not(#appendices ~ h2) {
+  margin-top: 1.5em;
+}
+
+#appendices ~ h2 {
+  margin-top: 1em;
+}
+
+/* ---------- Dark-mode toggle ---------- */
+
+/* Hidden until the page script marks it .ready — readers without JS keep
+   the automatic prefers-color-scheme behavior and never see a dead button. */
+#theme-toggle {
+  display: none;
+  position: fixed;
+  top: 0.9rem;
+  right: 3.9rem; /* email button: right 1rem + width 2.4rem, + 0.5rem gap */
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#theme-toggle.ready {
+  display: flex;
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Show the icon of the mode you'd switch TO (set by the script). */
+#theme-toggle .icon-sun { display: none; }
+#theme-toggle[data-mode="dark"] .icon-moon { display: none; }
+#theme-toggle[data-mode="dark"] .icon-sun { display: block; }
+
+/* ---------- Print button ---------- */
+
+/* Sits to the left of the theme toggle — the three fixed top-right
+   buttons run print, toggle, email, left to right. Same reveal-by-JS
+   pattern (.ready); printing also works via the browser's own Print
+   command, and the print handler in the template expands the
+   collapsibles and forces light mode either way. */
+#print-button {
+  display: none;
+  position: fixed;
+  top: 0.9rem;
+  right: 6.8rem; /* theme toggle: right 3.9rem + width 2.4rem, + 0.5rem gap */
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#print-button.ready {
+  display: flex;
+}
+
+#print-button:hover,
+#print-button:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#print-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#print-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---------- Email button ---------- */
+
+/* Rightmost of the three fixed top-right buttons (print, theme toggle,
+   email). A mailto link, so it needs no JS: unlike the other two it is
+   visible immediately — no .ready gating — and the anchor carries the
+   same circular chrome (text-decoration removed). Address and offsets
+   are documented in developer.md. */
+#email-button {
+  position: fixed;
+  top: 0.9rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  box-sizing: border-box; /* anchors default to content-box; the buttons
+                             get border-box from the UA — match them */
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#email-button:hover,
+#email-button:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#email-button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#email-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---------- Floating TOC menu ----------
+
+   The hamburger button, top-left — the mirror of the top-right button
+   cluster (which stay put) — carries the table of contents in a
+   drop-down panel: a "↑ Top" row, the TOC (cloned from the inline
+   #TOC at build time by build.sh — one source of truth), then a
+   separator and action items mirroring the three fixed buttons.
+   Open/close is native <details>, so the button, the top row, and the
+   TOC all work without JS — including in viewers that never run
+   scripts (the maintainer's iPhone Files/Quick Look review path).
+   Only the separator and the action items are JS-gated: hidden until
+   the template script adds .ready, so no-JS viewers never see dead
+   buttons (the fixed print/theme buttons keep their own .ready
+   gating for the same reason). */
+
+#toc-menu {
+  position: fixed;
+  top: 0.9rem;
+  left: 1rem;
+  z-index: 10;
+}
+
+/* The summary is the button: the top-right buttons' circular chrome. */
+#toc-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none; /* no disclosure triangle on the button */
+}
+
+#toc-menu > summary::-webkit-details-marker { display: none; }
+
+#toc-menu > summary:hover,
+#toc-menu > summary:focus-visible {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+#toc-menu > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+#toc-menu > summary svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* The panel: under the button, scrollable when long, echoing the #TOC
+   panel's recessed look (blue left border included — it is the TOC's
+   companion). The width caps at the viewport for narrow screens. */
+#toc-menu .toc-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  box-sizing: border-box;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 0.6rem 1rem 0.7rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 4px;
+}
+
+/* The cloned #TOC list, restyled for the panel. The #TOC rules are
+   ID-scoped and don't reach the clone, so the panel look is mirrored
+   here: no bullets, compact rows, level-1 entries in the heading font
+   (the #TOC > ul > li > a rule's panel twin). */
+#toc-menu .toc-menu-panel ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#toc-menu .toc-menu-panel ul ul {
+  padding-left: 1.2em;
+  margin: 0.25em 0 0.4em;
+}
+
+#toc-menu .toc-menu-panel li {
+  margin: 0.3em 0;
+}
+
+#toc-menu .toc-menu-panel a {
+  text-decoration: none;
+}
+
+#toc-menu .toc-menu-panel a:hover,
+#toc-menu .toc-menu-panel a:focus {
+  text-decoration: underline;
+}
+
+#toc-menu .toc-menu-panel > ul > li > a,
+#toc-menu .toc-menu-panel > ul > li > a:visited {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+}
+
+/* The Appendices fold inside the panel (the clone carries it): the
+   summary stands in for the top-level entry — heading font in link
+   blue, the #TOC details summary's panel twin — and its sublist stays
+   plain: the generic collapsible-panel rule would otherwise give it
+   the recessed background and the oval bullets. ID specificity beats
+   that rule on every property it sets. */
+#toc-menu .toc-menu-panel details.collapsible > summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+}
+
+#toc-menu .toc-menu-panel details.collapsible > summary:hover,
+#toc-menu .toc-menu-panel details.collapsible > summary:focus-visible {
+  color: var(--blue-deep);
+}
+
+#toc-menu .toc-menu-panel details.collapsible > ul {
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0.25em 0 0.4em;
+  padding: 0 0 0 1.2em;
+}
+
+#toc-menu .toc-menu-panel details.collapsible > ul > li::before {
+  content: none;
+}
+
+/* The top row: a plain anchor — the no-JS "#" jump; the script
+   intercepts it for a smooth scroll. Styled as a level-1 TOC entry
+   (heading font in link blue) — it reads as the menu's first row,
+   above the cloned TOC list. */
+#toc-menu .toc-menu-top {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#toc-menu .toc-menu-top a {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+  text-align: left;
+}
+
+#toc-menu .toc-menu-top a:hover,
+#toc-menu .toc-menu-top a:focus-visible {
+  color: var(--blue-deep);
+  text-decoration: underline;
+}
+
+/* The separator and the action items are JS-only (the actions drive
+   print, theme, and email); hidden until the template script adds
+   .ready, so a no-JS viewer gets a working TOC menu with no dead
+   buttons. The ready rules reveal them at their natural display. */
+#toc-menu .toc-menu-sep,
+#toc-menu .toc-menu-actions {
+  display: none;
+}
+
+#toc-menu.ready .toc-menu-sep,
+#toc-menu.ready .toc-menu-actions {
+  display: block;
+}
+
+/* Separator between the TOC clone and the action items below. */
+#toc-menu .toc-menu-sep {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0.6rem 0 0.4rem;
+}
+
+/* Action items mirroring the three fixed top-right buttons: full-row
+   targets reading as links, not boxed buttons. */
+#toc-menu .toc-menu-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#toc-menu .toc-menu-actions button,
+#toc-menu .toc-menu-actions a {
+  display: block;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--link);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#toc-menu .toc-menu-actions button:hover,
+#toc-menu .toc-menu-actions button:focus-visible,
+#toc-menu .toc-menu-actions a:hover,
+#toc-menu .toc-menu-actions a:focus-visible {
+  color: var(--blue-deep);
+  text-decoration: underline;
+}
+
+/* ---------- Links ----------
+   Link text uses --link, the AA-safe darkening of the store blue (4.5:1+
+   on both paper and panel backgrounds, light and dark); brand blue stays
+   for headings, markers, borders and button chrome. Hover/focus darken
+   further to --blue-deep. Contrast measured 26 Dec 2026. */
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:visited {
+  color: var(--blue-visited);
+}
+
+a:hover,
+a:focus {
+  color: var(--blue-deep);
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Catalog entries and lists ---------- */
+
+ul { padding-left: 1.3em; }
+
+li { margin-bottom: 0.85em; }
+
+ul > li::marker {
+  color: var(--blue);
+}
+
+strong { font-weight: 600; }
+
+/* ---------- Collapsible sublists (HTML edition only) ---------- */
+
+/* build.sh converts fenced-div blocks marked .collapsible in the markdown
+   into native <details> elements, collapsed by default — used for the
+   Round Trip sublists, the label/author toggles, the release notes, the
+   catalog categories, and the appendix sections (see developer.md). The
+   parent entry's own text is the div's first block and becomes the
+   <summary>, so the entry line doubles as the toggle. The sublist
+   carries the recessed panel treatment, echoing the TOC. */
+
+details.collapsible > summary {
+  cursor: pointer;
+}
+
+details.collapsible > summary::marker {
+  color: var(--blue);
+}
+
+details.collapsible > summary:hover,
+details.collapsible > summary:focus-visible {
+  color: var(--blue-deep);
+}
+
+/* list-style-position: inside puts each marker at the content edge as
+   an inline box, left-aligned with the text — the maintainer's call
+   (28 Dec 2026). It also keeps the marker inside the content box (an
+   outside marker hung left of the content edge and long markers flowed
+   past the panel border — the overflow bug reported 27 Dec 2026 on
+   Safari, Chrome and iOS Safari), so the 1.4em padding stands.
+   Trade-off: wrapped lines resume under the marker, not under the
+   text. The lists here are all bulleted (numbers read as a ranking to
+   some readers); they get the panel treatment except the release-notes
+   fold (.release-notes, set in the markdown), whose bullet list stays
+   plain as it always was. */
+details.collapsible:not(.release-notes) > ul {
+  margin: 0.5em 0 0.3em;
+  padding: 0.55em 1em 0.6em 1.4em;
+  list-style-position: inside;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* The TOC's Appendices entry is itself a collapsible, so its sublist
+   would otherwise pick up the panel treatment from the rule above;
+   keep it plain inside the TOC panel (mirrors the #TOC ul ul look).
+   ID specificity beats the panel rule on every property it sets. */
+#TOC details.collapsible > ul {
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0.25em 0 0.4em;
+  padding: 0 0 0 1.2em;
+}
+
+/* Blue Note disc bullets for the catalog categories and the appendix
+   lists (28 Dec 2026): the same wide-oval section motif as h2::before
+   (≈1.7:1), scaled so the oval's height matches the body font's
+   x-height (Arial/Helvetica ≈ 0.52em at the 1.0625rem body size).
+   Cap height was tried first and reverted the same day — it reads too
+   heavy at list scale (the maintainer's call); the h2 headers keep
+   cap-height discs. An inline-block's baseline is its bottom edge, so
+   the oval's bottom aligns to the alpha-baseline. list-style-type:
+   none rather than the list-style shorthand, which would reset
+   list-style-position back to outside. Phones get plain bullets
+   instead: the oval's ~15px width eats too much of a narrow line (see
+   the 30rem block below). */
+details.collapsible:not(.release-notes) > ul {
+  list-style-type: none;
+}
+
+details.collapsible:not(.release-notes) > ul > li::before {
+  content: "";
+  display: inline-block;
+  width: 0.88em;  /* 1.7:1, like h2::before */
+  height: 0.52em; /* ≈ the x-height of the body font stack */
+  border-radius: 50%;
+  background: var(--blue);
+  margin-right: 0.4em;
+  /* The Round Trip entries flex their <li> (see below): keep the oval
+     at full width when the flex item shrinks (a wrapped summary would
+     otherwise squash it into an ellipse on narrow screens). Ignored on
+     non-flex list items. */
+  flex-shrink: 0;
+}
+
+/* ...and the TOC's Appendices sublist stays bullet-free. */
+#TOC details.collapsible > ul > li::before {
+  content: none;
+}
+
+/* The two Round Trip entries are the only list items whose first child
+   is a block-level element (<details>): an inline ::before oval followed
+   by a block stacks them — oval alone on its line, entry text below
+   (28 Dec 2026, the maintainer's "foobar" report; the old ordered list
+   had the same flaw once the marker went inside on 26 Dec — before that
+   the hanging marker stayed inline with the text). Flex the item so the
+   oval becomes a flex item beside the <details>; align-items: baseline
+   puts the oval's bottom edge (the synthesized baseline of a flex item
+   with no inline content) on the summary text's baseline — the same
+   placement as every other bullet. Scoped with :has() so ordinary text
+   items keep the line-box layout and their wrapped lines resume under
+   the marker (the inside-position trade-off above). */
+details.collapsible:not(.release-notes) > ul > li:has(> details.collapsible) {
+  display: flex;
+  align-items: baseline;
+}
+
+@media (max-width: 30rem) {
+  /* Regular bullets on phones — the wide oval costs ~15px of a narrow
+     line; the disc reads fine at bullet size. Inside position kept so
+     wrapped lines still resume under the bullet. (#TOC's own sublist
+     keeps list-style: none — ID specificity outranks this rule.) */
+  details.collapsible:not(.release-notes) > ul {
+    list-style-type: disc;
+    list-style-position: inside;
+  }
+  details.collapsible:not(.release-notes) > ul > li::before {
+    content: none;
+  }
+  /* ...but the Round Trip entries still need an inline bullet: the real
+     disc marker can't share a line with the block-level <details> either
+     (same stacking flaw), and display: flex would drop the marker
+     entirely. So these two items keep the flex treatment with a small
+     blue ::before disc — the marker's own look (var(--blue), ≈0.3em),
+     inline with the summary. */
+  details.collapsible:not(.release-notes) > ul > li:has(> details.collapsible) {
+    display: flex;
+    align-items: baseline;
+  }
+  details.collapsible:not(.release-notes) > ul > li:has(> details.collapsible)::before {
+    content: "";
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    border-radius: 50%;
+    background: var(--blue);
+    margin-right: 0.4em;
+  }
+}
+
+/* Heading-font toggles. The body-child group covers the release notes
+   and the four catalog categories; the eight appendix sections are
+   excluded — their descriptions stay plain prose (the maintainer's
+   call, 27 Dec 2026). The label rows (Non Blue Note label titles) and
+   the author rows (Additional Liner Notes) used to be top-level too —
+   each stands in for what was an h3 subheading — but the appendix-section
+   folds moved them inside
+   their appendix <details>, so the nested direct-child selector keeps
+   their look. The Round Trip toggles sit inside <li> in both groups,
+   so neither selector touches them. */
+body > details.collapsible,
+details.collapsible > details.collapsible {
+  margin: 0.6em 0;
+}
+
+body > details.collapsible:not(.appendix-section) > summary,
+details.collapsible > details.collapsible > summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* The TOC's Appendices entry folds (insert-toc.lua marks the branch
+   .collapsible; build.sh wraps it). The summary stands in for the old
+   top-level TOC entry: heading font and weight in link blue, disclosure
+   triangle as the affordance. The appendix sublist is a <ul>, so the
+   #TOC override above cancels the recessed-panel rule for it (plain
+   nested-list look, #TOC ul ul). The hover rule is repeated because
+   the #TOC id outranks the generic hover rule above. */
+#TOC details.collapsible > summary {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05em;
+  color: var(--link);
+}
+
+#TOC details.collapsible > summary:hover,
+#TOC details.collapsible > summary:focus-visible {
+  color: var(--blue-deep);
+}
+
+/* ---------- Editorial elements ---------- */
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.2em 1.2em;
+  border-left: 4px solid var(--blue);
+  color: var(--muted);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 3px solid var(--line);
+  margin: 2.5em 0;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--line);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  overflow-x: auto;
+  background: var(--line);
+  padding: 1em;
+  border-radius: 4px;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+  font-size: 0.95em;
+}
+
+th {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--blue);
+  text-align: left;
+  border-bottom: 3px solid var(--blue);
+  padding: 0.4em 0.6em;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.4em 0.6em;
+}
+
+/* ---------- Finishing touches ---------- */
+
+::selection {
+  background: var(--blue-deep);
+  color: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@page {
+  margin: 0.75in 0.7in; /* tunable starting point */
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    border-top: none;
+    font-size: 11pt;
+    padding: 0; /* @page margins handle the paper; no extra body padding */
+  }
+  a { color: #000; }
+  h1, h2, h3, h4 { color: #000; }
+  h2 { border-bottom-color: #000; }
+  /* Flatten the TOC panel — plain heading + list on paper. */
+  #TOC { background: none; border: none; padding: 0; }
+  /* Flatten the collapsible panels: the template's print handler opens all
+     <details> before printing, and the recessed panel chrome goes away. */
+  details.collapsible:not(.release-notes) > ul {
+    background: none;
+    border: none;
+    padding: 0.3em 0 0 1.4em;
+  }
+  /* ...and the TOC's Appendices sublist stays plain here too. */
+  #TOC details.collapsible > ul {
+    margin: 0.25em 0 0.4em;
+    padding: 0 0 0 1.2em;
+  }
+  details.collapsible > summary::marker { color: #000; }
+  ul > li::marker { color: #000; }
+  /* The disc bullets print as solid black like the other markers. */
+  details.collapsible:not(.release-notes) > ul > li::before {
+    background: #000;
+  }
+  /* The toggle and print buttons stay hidden until the page script marks
+     them .ready — and "#x.ready" (ID + class) outranks a bare-ID rule,
+     so the ready state must be named here too, or the icons print.
+     (The email button is a plain anchor with no .ready state; the
+     floating TOC menu has no .ready state of its own any more — it
+     hides as a whole, and its JS-gated children can't re-show inside
+     a display:none parent.) */
+  #theme-toggle,
+  #theme-toggle.ready,
+  #print-button,
+  #print-button.ready,
+  #email-button,
+  #toc-menu { display: none; }
+  .title-logo { display: none; }
+  h2::before { background: #000; }
+  /* Page breaks at the four stable heading IDs: page 1 = title +
+     release notes + TOC, then each major part. Legacy page-break-*
+     properties kept for older engines. */
+  #introduction,
+  #the-tone-poet-catalog,
+  #everything-else,
+  #appendices {
+    page-break-before: always;
+    break-before: page;
+  }
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  p { orphans: 2; widows: 2; }
+}
