@@ -695,6 +695,27 @@ details.collapsible:not(.release-notes) > ul > li:has(> details.collapsible) {
   align-items: baseline;
 }
 
+/* The 2027 "on tap" fold (.plain-list, added 28 Dec 2026): the
+   Introduction's schedule fold is minor content, not a catalog-style
+   section, so its list stays plain — disc markers (blue via the
+   generic marker rule), no recessed panel, no oval bullets — exactly
+   as it looked before the fold existed. The body > prefix and the
+   extra class outrank the generic collapsible-list rules (and their
+   phone/print variants) on every property it sets. */
+body > details.collapsible.plain-list > ul {
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0.5em 0 0.3em;
+  padding: 0 0 0 1.3em;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+body > details.collapsible.plain-list > ul > li::before {
+  content: none;
+}
+
 @media (max-width: 30rem) {
   /* Regular bullets on phones — the wide oval costs ~15px of a narrow
      line; the disc reads fine at bullet size. Inside position kept so
