@@ -2021,22 +2021,26 @@ year</a></li>
       }
     })();
 
-    // Email links: pre-populate the body support-message style — a
-    // "write above / don't delete below" divider with the URL the
-    // reader is actually using (live site, test site, or local review
-    // copy) pinned below it, so if a prototype URL ever escapes to
-    // the wild, the sender's mail tells us which build they saw. The
-    // handler rebuilds the href from the original attribute on every
-    // click (repeated clicks never stack bodies); without JS the
-    // plain mailto still works — subject only, no URL.
+    // Email links: pre-populate the body support-message style — two
+    // blank lines, then a "write above / don't delete below" divider
+    // with the URL the reader is actually using (live site, test
+    // site, or local review copy) pinned below it, so if a prototype
+    // URL ever escapes to the wild, the sender's mail tells us which
+    // build they saw. The leading blank lines matter: mail clients
+    // drop the cursor at the START of the body (the maintainer's
+    // 28 Dec test), so the writer can type immediately — the insert
+    // never sits at the cursor forcing a Return first. The handler
+    // rebuilds the href from the original attribute on every click
+    // (repeated clicks never stack bodies); without JS the plain
+    // mailto still works — subject only, no URL.
     (function () {
       var links = document.querySelectorAll('a[href^="mailto:"]');
       links.forEach(function (a) {
         var base = a.getAttribute("href");
         a.addEventListener("click", function () {
           var body =
-            "--- Please write your message above. Don't delete " +
-            "anything below ---\r\n\r\n" +
+            "\r\n\r\n--- Please write your message above. Don't " +
+            "delete anything below ---\r\n\r\n" +
             window.location.href +
             "\r\n";
           a.setAttribute(
