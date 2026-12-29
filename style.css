@@ -913,9 +913,14 @@ img {
      generic collapsible-list rule would give them one; the panel
      suppresses it on screen, the print copy needs it here too). */
   #TOC details.collapsible > ul > li::before { content: none; }
-  /* Page breaks at the four stable heading IDs: page 1 = title +
-     release notes + TOC, then each major part. Legacy page-break-*
-     properties kept for older engines. */
+  /* Page breaks at the four stable heading IDs: the front matter
+     (title, release notes, TOC) flows onto page 1-2 — where the
+     release notes end and the TOC lands varies by engine and with
+     the notes' length; the maintainer checked the flow 29 Dec 2026
+     and it reads fine. Revisit the breaks once the February
+     release notes settle (the maintainer's call). Then each major
+     part starts its own page. Legacy page-break-* properties kept
+     for older engines. */
   #introduction,
   #the-tone-poet-catalog,
   #everything-else,
