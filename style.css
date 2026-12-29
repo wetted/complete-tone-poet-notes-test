@@ -195,62 +195,6 @@ h4 {
   margin: 1.6em 0 0.5em;
 }
 
-/* ---------- Table of contents ---------- */
-
-#TOC {
-  margin: 2.2em 0;
-  padding: 1.2em 1.6em 1.3em;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--blue);
-  border-radius: 4px;
-}
-
-#TOC h2 {
-  margin: 0 0 0.5em;
-  padding-bottom: 0;
-  border-bottom: none;
-  font-size: 1.25rem;
-}
-
-/* The TOC heading is a panel title, not a section banner — no oval. */
-#TOC h2::before {
-  content: none;
-}
-
-#TOC ul {
-  list-style: none;
-  margin: 0;
-  padding-left: 0;
-}
-
-#TOC ul ul {
-  padding-left: 1.2em;
-  margin: 0.25em 0 0.4em;
-}
-
-#TOC li {
-  margin: 0.3em 0;
-}
-
-#TOC a {
-  text-decoration: none;
-}
-
-#TOC a:hover,
-#TOC a:focus {
-  text-decoration: underline;
-}
-
-/* Top-level entries in the heading stack; nested entries as body-font links */
-#TOC > ul > li > a,
-#TOC > ul > li > a:visited {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.05em;
-  color: var(--link);
-}
-
 /* Compact seams. The catalog categories run at an h2 margin-top of
    1.5em — about 30% less than the 2.2em default (28 Dec 2026: the
    maintainer found the seams between the four categories still too
@@ -409,9 +353,10 @@ h4 {
 
    The hamburger button, top-left — the mirror of the top-right button
    cluster (which stay put) — carries the table of contents in a
-   drop-down panel: a "↑ Top" row, the TOC (cloned from the inline
-   #TOC at build time by build.sh — one source of truth), then a
-   separator and action items mirroring the three fixed buttons.
+   drop-down panel: a "↑ Top" row, the TOC itself (moved out of the
+   page body by build.sh at build time — the inline #TOC section is
+   gone; the menu is its only home), then a separator and action items
+   mirroring the three fixed buttons.
    Open/close is native <details>, so the button, the top row, and the
    TOC all work without JS — including in viewers that never run
    scripts (the maintainer's iPhone Files/Quick Look review path).
@@ -462,9 +407,10 @@ h4 {
   height: 1.15rem;
 }
 
-/* The panel: under the button, scrollable when long, echoing the #TOC
-   panel's recessed look (blue left border included — it is the TOC's
-   companion). The width caps at the viewport for narrow screens. */
+/* The panel: under the button, scrollable when long — the TOC's home
+   (build.sh moves the inline #TOC list in at build time). The recessed
+   look with the blue left border is the TOC's signature. The width caps
+   at the viewport for narrow screens. */
 #toc-menu .toc-menu-panel {
   position: absolute;
   top: calc(100% + 0.5rem);
@@ -480,10 +426,10 @@ h4 {
   border-radius: 4px;
 }
 
-/* The cloned #TOC list, restyled for the panel. The #TOC rules are
-   ID-scoped and don't reach the clone, so the panel look is mirrored
-   here: no bullets, compact rows, level-1 entries in the heading font
-   (the #TOC > ul > li > a rule's panel twin). */
+/* The TOC list, moved into the panel at build time. Styled here
+   directly — the old ID-scoped #TOC rules went with the inline
+   section: no bullets, compact rows, level-1 entries in the heading
+   font. */
 #toc-menu .toc-menu-panel ul {
   list-style: none;
   margin: 0;
@@ -516,12 +462,11 @@ h4 {
   color: var(--link);
 }
 
-/* The Appendices fold inside the panel (the clone carries it): the
-   summary stands in for the top-level entry — heading font in link
-   blue, the #TOC details summary's panel twin — and its sublist stays
-   plain: the generic collapsible-panel rule would otherwise give it
-   the recessed background and the oval bullets. ID specificity beats
-   that rule on every property it sets. */
+/* The Appendices fold inside the panel (the moved list carries it):
+   the summary stands in for the top-level entry — heading font in link
+   blue — and its sublist stays plain: the generic collapsible-panel
+   rule would otherwise give it the recessed background and the oval
+   bullets. ID specificity beats that rule on every property it sets. */
 #toc-menu .toc-menu-panel details.collapsible > summary {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -702,18 +647,6 @@ details.collapsible:not(.release-notes) > ul {
   border-radius: 4px;
 }
 
-/* The TOC's Appendices entry is itself a collapsible, so its sublist
-   would otherwise pick up the panel treatment from the rule above;
-   keep it plain inside the TOC panel (mirrors the #TOC ul ul look).
-   ID specificity beats the panel rule on every property it sets. */
-#TOC details.collapsible > ul {
-  background: none;
-  border: none;
-  border-radius: 0;
-  margin: 0.25em 0 0.4em;
-  padding: 0 0 0 1.2em;
-}
-
 /* Blue Note disc bullets for the catalog categories and the appendix
    lists (28 Dec 2026): the same wide-oval section motif as h2::before
    (≈1.7:1), scaled so the oval's height matches the body font's
@@ -745,11 +678,6 @@ details.collapsible:not(.release-notes) > ul > li::before {
   flex-shrink: 0;
 }
 
-/* ...and the TOC's Appendices sublist stays bullet-free. */
-#TOC details.collapsible > ul > li::before {
-  content: none;
-}
-
 /* The two Round Trip entries are the only list items whose first child
    is a block-level element (<details>): an inline ::before oval followed
    by a block stacks them — oval alone on its line, entry text below
@@ -770,8 +698,9 @@ details.collapsible:not(.release-notes) > ul > li:has(> details.collapsible) {
 @media (max-width: 30rem) {
   /* Regular bullets on phones — the wide oval costs ~15px of a narrow
      line; the disc reads fine at bullet size. Inside position kept so
-     wrapped lines still resume under the bullet. (#TOC's own sublist
-     keeps list-style: none — ID specificity outranks this rule.) */
+     wrapped lines still resume under the bullet. (The menu panel's
+     sublist keeps list-style: none — the #toc-menu ID rules outrank
+     this one.) */
   details.collapsible:not(.release-notes) > ul {
     list-style-type: disc;
     list-style-position: inside;
@@ -820,25 +749,6 @@ details.collapsible > details.collapsible > summary {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.1rem;
-}
-
-/* The TOC's Appendices entry folds (insert-toc.lua marks the branch
-   .collapsible; build.sh wraps it). The summary stands in for the old
-   top-level TOC entry: heading font and weight in link blue, disclosure
-   triangle as the affordance. The appendix sublist is a <ul>, so the
-   #TOC override above cancels the recessed-panel rule for it (plain
-   nested-list look, #TOC ul ul). The hover rule is repeated because
-   the #TOC id outranks the generic hover rule above. */
-#TOC details.collapsible > summary {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.05em;
-  color: var(--link);
-}
-
-#TOC details.collapsible > summary:hover,
-#TOC details.collapsible > summary:focus-visible {
-  color: var(--blue-deep);
 }
 
 /* ---------- Editorial elements ---------- */
@@ -925,19 +835,12 @@ img {
   a { color: #000; }
   h1, h2, h3, h4 { color: #000; }
   h2 { border-bottom-color: #000; }
-  /* Flatten the TOC panel — plain heading + list on paper. */
-  #TOC { background: none; border: none; padding: 0; }
   /* Flatten the collapsible panels: the template's print handler opens all
      <details> before printing, and the recessed panel chrome goes away. */
   details.collapsible:not(.release-notes) > ul {
     background: none;
     border: none;
     padding: 0.3em 0 0 1.4em;
-  }
-  /* ...and the TOC's Appendices sublist stays plain here too. */
-  #TOC details.collapsible > ul {
-    margin: 0.25em 0 0.4em;
-    padding: 0 0 0 1.2em;
   }
   details.collapsible > summary::marker { color: #000; }
   ul > li::marker { color: #000; }

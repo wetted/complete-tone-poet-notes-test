@@ -92,6 +92,10 @@ links between them are gone — the TOC still lists all four).<br />
 from anywhere on the page — with a “↑ Top” row and quick actions for
 print, dark mode, and emailing the author.<br />
 </li>
+<li>The table of contents now lives only in the floating menu — the
+inline copy that used to appear in the page body is gone (less noise on
+the page itself).<br />
+</li>
 <li>The email button now opens your mail app with the page’s URL pinned
 below a divider — write your message above it and leave the URL in
 place; it tells the author which version of the page you’re
@@ -102,42 +106,6 @@ reading.<br />
 <!-- Next edition: add reader-facing notes here — functional changes readers
 will notice, not build/technical changes. At release, these items are
 copied into release-history.md (newest first), which ships to dist. -->
-<section id="TOC" class="toc">
-<h2 id="table-of-contents">Table of Contents</h2>
-<ul>
-<li><a href="#introduction">Introduction</a></li>
-<li><a href="#the-tone-poet-catalog">The Tone Poet Catalog</a>
-<ul>
-<li><a href="#special-mention-7">Special Mention (7)</a></li>
-<li><a href="#the-gems-20">The Gems (20)</a></li>
-<li><a href="#essentials-52">Essentials (52)</a></li>
-<li><a href="#everything-else-106">Everything else (106)</a></li>
-</ul></li>
-<li><details class="collapsible"><summary>Appendices</summary>
-<ul>
-<li><a
-href="#syd-schwartzs-jazz-coffee-annual-guides-to-the-new-tone-poet-releases">Syd
-Schwartz’s <span target="_blank" rel="noopener"><em>Jazz &amp;
-Coffee</em></span> annual guides to the new Tone Poet releases</a></li>
-<li><a href="#tone-poet-society-exclusives-9">Tone Poet Society
-Exclusives (9)</a></li>
-<li><a href="#special-releases-12">Special Releases (12)</a></li>
-<li><a href="#the-capitol-phono-reels-4">The Capitol Phono Reels
-(4)</a></li>
-<li><a href="#non-blue-note-label-titles-32">Non Blue Note label titles
-(32)</a></li>
-<li><a href="#digitally-recorded-titles-6">Digitally-recorded titles
-(6)</a></li>
-<li><a href="#mono-titles-28">Mono titles (28)</a></li>
-<li><a href="#additional-liner-notes-37">Additional Liner Notes
-(37)</a></li>
-<li><a href="#tone-poet-releases-by-year">Tone Poet Releases by
-year</a></li>
-<li><a href="#errata">Errata</a></li>
-</ul>
-</details></li>
-</ul>
-</section>
 <h2 id="introduction">Introduction</h2>
 <p>The <em><a
 href="https://store.bluenote.com/collections/tone-poet-series"
@@ -1808,13 +1776,14 @@ shipping and too late to change.<br />
   </a>
   <!-- Floating TOC menu: the hamburger button sits top-left, the mirror
        of the top-right button cluster (which stay put). Fully usable
-       without JS — native <details> open/close, a build-time clone of
-       the inline TOC (inserted by build.sh), and the top row's plain
-       "#" anchor — so it works in viewers that never run scripts too
-       (the maintainer's iPhone Files/Quick Look review path). The
-       script only adds polish: .ready reveals the separator and the
-       action items (JS-only features), the top row smooth-scrolls, and
-       the menu closes after a link click, an action, or an outside
+       without JS — native <details> open/close, the TOC itself (moved
+       out of the page body by build.sh — the inline section is gone;
+       the menu is its only home), and the top row's plain "#" anchor —
+       so it works in viewers that never run scripts too (the
+       maintainer's iPhone Files/Quick Look review path). The script
+       only adds polish: .ready reveals the separator and the action
+       items (JS-only features), the top row smooth-scrolls, and the
+       menu closes after a link click, an action, or an outside
        click. -->
   <details id="toc-menu">
     <summary aria-label="Table of contents">
@@ -1823,13 +1792,14 @@ shipping and too late to change.<br />
     <div class="toc-menu-panel">
       <!-- The top row is a plain anchor: with JS it smooth-scrolls to
            the top of the page; without JS the bare "#" jump does the
-           job. build.sh inserts a clone of the inline #TOC list
-           between it and the separator (one source of truth — the
-           menu cannot drift from the TOC); below the separator the
-           action items mirror the three fixed top-right buttons
-           (print, dark-mode toggle, email) and are revealed by JS
-           (.ready — they are JS-only features). The theme item's
-           label tracks the toggle button's data-mode. -->
+           job. build.sh moves the inline #TOC list here from the page
+           body, between it and the separator (the menu is the TOC's
+           only home — insert-toc.lua still generates it, so there is
+           one source of truth); below the separator the action items
+           mirror the three fixed top-right buttons (print, dark-mode
+           toggle, email) and are revealed by JS (.ready — they are
+           JS-only features). The theme item's label tracks the toggle
+           button's data-mode. -->
       <ul class="toc-menu-top">
         <li><a href="#" id="toc-top-item">↑ Top</a></li>
       </ul>
@@ -1953,8 +1923,8 @@ year</a></li>
     })();
   </script>
   <script>
-    // Floating TOC menu: the panel's TOC clone and the top row are
-    // plain HTML (build.sh inserts the clone at build time), and
+    // Floating TOC menu: the panel's TOC list and the top row are
+    // plain HTML (build.sh moves the inline TOC in at build time), and
     // open/close is native <details> — the menu works with JS off, in
     // viewers that never run scripts (iOS Files/Quick Look). The
     // script adds only the polish: .ready reveals the separator and
