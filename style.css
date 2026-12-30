@@ -143,6 +143,16 @@ h1, h2, h3, h4 {
   letter-spacing: normal;
 }
 
+/* Every anchor jump lands its heading below the fixed button row
+   (source issue #7's follow-up: the hamburger and the top-right
+   cluster end ≈53px down; 4.5rem leaves ≈19px of air). Without this,
+   TOC-panel links and footnote/errata anchors tuck the destination's
+   first line under the buttons on phones. Same treatment and value as
+   the title's own scroll-margin-top below. */
+h2, h3, h4 {
+  scroll-margin-top: 4.5rem;
+}
+
 h1 {
   font-size: 2.5rem;
   font-weight: 700;
