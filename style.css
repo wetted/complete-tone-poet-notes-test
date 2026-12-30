@@ -147,6 +147,16 @@ h1 {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0.6em 0 0.3em;
+  /* Anchor jumps to the title (the inline "↑ Top" links' target, and
+     any #complete-tone-poet-catalog-notes link) must not tuck the logo
+     under the fixed button row (source issue #7). The margin box asks
+     for 4.5rem (72px) of clearance above the title — more than the h1's
+     70px offset from the document top (body border 6px + padding 2.5rem
+     + the h1's own 0.6em margin) — so the browser can't scroll past the
+     document top and the jump lands at y=0, exactly like the hamburger
+     menu's "↑ Top" item, with the title naturally clear of the buttons.
+     Works with JS off; no script needed. */
+  scroll-margin-top: 4.5rem;
 }
 
 /* The date line directly under the main title */
