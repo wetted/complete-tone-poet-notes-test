@@ -2097,14 +2097,37 @@ year</a></li>
     // with the URL the reader is actually using (live site, test
     // site, or local review copy) pinned below it, so if a prototype
     // URL ever escapes to the wild, the sender's mail tells us which
-    // build they saw. The leading blank lines matter: mail clients
-    // drop the cursor at the START of the body (the maintainer's
-    // 28 Dec test), so the writer can type immediately — the insert
-    // never sits at the cursor forcing a Return first. The handler
-    // rebuilds the href from the original attribute on every click
-    // (repeated clicks never stack bodies); without JS the plain
-    // mailto still works — subject only, no URL.
+    // build they saw; under the URL, a date and time line (the
+    // maintainer's request, 30 Dec 2026) stamped when the button is
+    // clicked — in Chicago time (America/Chicago, the author's zone:
+    // CDT in summer, CST in winter, via the browser's Intl), so the
+    // stamp reads in the author's own clock regardless of where the
+    // reader is. The leading blank lines matter: mail clients drop
+    // the cursor at the START of the body (the maintainer's 28 Dec
+    // test), so the writer can type immediately — the insert never
+    // sits at the cursor forcing a Return first. The handler rebuilds
+    // the href from the original attribute on every click (repeated
+    // clicks never stack bodies); without JS the plain mailto still
+    // works — subject only, no URL, no stamp.
     (function () {
+      function stamp() {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Chicago",
+          day: "numeric", month: "long", year: "numeric",
+          hour: "2-digit", minute: "2-digit",
+          hourCycle: "h23", // never "24" at midnight
+          timeZoneName: "short", // CDT / CST as appropriate
+        }).formatToParts(new Date());
+        function get(type) {
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === type) return parts[i].value;
+          }
+          return "";
+        }
+        return get("day") + " " + get("month") + " " + get("year") +
+          ", " + get("hour") + ":" + get("minute") + " " +
+          get("timeZoneName");
+      }
       var links = document.querySelectorAll('a[href^="mailto:"]');
       links.forEach(function (a) {
         var base = a.getAttribute("href");
@@ -2113,6 +2136,7 @@ year</a></li>
             "\r\n\r\n--- Please write your message above. Don't " +
             "delete anything below ---\r\n\r\n" +
             window.location.href +
+            "\r\n" + stamp() +
             "\r\n";
           a.setAttribute(
             "href",
