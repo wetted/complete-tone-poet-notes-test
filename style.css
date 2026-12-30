@@ -24,6 +24,8 @@
   --ink: #1d1b18;
   --muted: #6f6759;
   --line: #e4ddcb;
+  --beta: #e00000;         /* the [beta] marker's bright red — vivid but
+                              still clears AA on cream paper */
 
   /* Sans stacks from the Blue Note Tone Poet site:
      body = Arial-first; headings/bold = Helvetica Neue LT first.
@@ -48,6 +50,7 @@
     --ink: #ece5d6;
     --muted: #a89f8d;
     --line: #37312a;
+    --beta: #ff4d4d;       /* brighter red so the marker pops on dark paper */
   }
 }
 
@@ -61,6 +64,7 @@
   --ink: #ece5d6;
   --muted: #a89f8d;
   --line: #37312a;
+  --beta: #ff4d4d;
   color-scheme: dark;
 }
 
@@ -157,6 +161,16 @@ h1 + h3 {
 h1 + h3 + p {
   color: var(--muted);
   font-size: 0.95em;
+}
+
+/* The maintainer's [beta] marker in the revision line: bold and bright
+   red while the build is a beta. build.sh wraps the literal "[beta]"
+   token in this span, so the markdown stays clean — remove the marker
+   from the revision line at release and the styling disappears with it.
+   --beta is theme-aware (vivid red on cream, brighter red on dark). */
+.beta-marker {
+  font-weight: 700;
+  color: var(--beta);
 }
 
 h2 {
