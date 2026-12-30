@@ -1818,9 +1818,9 @@ shipping and too late to change.<br />
        so it works in viewers that never run scripts too (the
        maintainer's iPhone Files/Quick Look review path). The script
        only adds polish: .ready reveals the separator and the action
-       items (JS-only features), the top row smooth-scrolls, and the
-       menu closes after a link click, an action, or an outside
-       click. -->
+       items (JS-only features), the top row and the TOC entries
+       smooth-scroll to their destinations, and the menu closes after a
+       link click, an action, or an outside click. -->
   <details id="toc-menu">
     <summary aria-label="Table of contents">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -1965,12 +1965,13 @@ year</a></li>
     // viewers that never run scripts (iOS Files/Quick Look). The
     // script adds only the polish: .ready reveals the separator and
     // the action items (JS-only features — no dead buttons without
-    // JS), the top row smooth-scrolls to the top of the page (the
-    // anchor's plain "#" jump is the no-JS fallback; reduced motion
-    // gets the instant jump), and the menu closes after following a
-    // link, choosing an action, or clicking outside. Following a TOC
-    // link also expands the section it introduces when that section is
-    // a closed <details> (the appendix description + lists). The action items
+    // JS), the top row and the TOC entries smooth-scroll to their
+    // destinations (the anchors' plain jumps are the no-JS fallback;
+    // reduced motion gets the instant jump), and the menu closes after
+    // following a link, choosing an action, or clicking outside.
+    // Following a TOC link also expands the section it introduces when
+    // that section is a closed <details> (the appendix description +
+    // lists). The action items
     // mirror the three fixed top-right buttons (which stay put): the
     // theme item delegates to the real toggle button and its label
     // tracks the button's data-mode (load, click, and OS change all
@@ -1987,6 +1988,29 @@ year</a></li>
       });
       document.addEventListener("click", function (e) {
         if (!menu.contains(e.target)) menu.removeAttribute("open");
+      });
+
+      // Smooth-scroll navigation for the TOC entries (the maintainer's
+      // UX trial, suggested 30 Dec 2026): instead of the plain anchor's
+      // instant jump, glide to the destination — same rule as the top
+      // row (reduced motion gets the instant jump). scrollIntoView
+      // honors the headings' scroll-margin-top, so destinations still
+      // land below the fixed button row; the hash updates via
+      // replaceState, which doesn't re-jump. Menu-close and section-
+      // expansion are separate listeners and run regardless. Without
+      // JS the plain anchors still work as instant jumps.
+      panel.addEventListener("click", function (e) {
+        var link = e.target.closest("a");
+        if (!link || !link.hash) return;
+        var target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        target.scrollIntoView({
+          behavior: reduce.matches ? "auto" : "smooth",
+          block: "start",
+        });
+        history.replaceState(null, "", link.hash);
       });
 
       // Selecting a TOC entry also expands the section it introduces:
