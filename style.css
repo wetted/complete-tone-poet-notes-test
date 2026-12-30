@@ -197,6 +197,40 @@ h2::before {
   margin-right: 0.5em;
 }
 
+/* Inline back-to-top links in the catalog category headings — source
+   repo issue #4, restored 29 Dec 2026 in the maintainer's new form:
+   inside the heading itself, at its right end, sitting on the blue
+   rule (insert-toc.lua appends the link to the four category h2s; the
+   standalone end-of-section links it replaces were removed 28 Dec
+   2026). Flex applies only to headings that carry a link, so every
+   other heading keeps its plain inline layout; the oval and the
+   heading text stay baseline-aligned exactly as before, while the
+   link drops to the heading's bottom — the blue line. Browsers
+   without :has() simply show the link as plain inline text after the
+   heading. */
+h2:has(.top-link) {
+  display: flex;
+  align-items: baseline;
+}
+
+.top-link {
+  margin-left: auto;     /* push the link to the heading's right edge */
+  align-self: flex-end;  /* ...and settle it onto the blue rule */
+  font-family: var(--font-heading);
+  font-size: 0.55em;     /* ≈ the old standalone link's size at body scale */
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top-link:hover,
+.top-link:focus {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 h3 {
   font-size: 1.1rem;
   font-weight: 700;
@@ -217,9 +251,11 @@ h4 {
    too, and without it they would match both this rule and the one
    below. The appendices themselves run at 1em, matching the
    Appendices-banner → Appendix A gap. Every seam on the page is the
-   heading margin alone — the "↑ Top" back-to-top links that once sat
-   at section ends were removed 28 Dec 2026, replaced by the floating
-   TOC menu below. */
+   heading margin alone — the standalone "↑ Top" back-to-top links
+   that once sat at section ends were removed 28 Dec 2026 in favour of
+   the floating TOC menu; 29 Dec 2026 the links returned inside the
+   category headings themselves (.top-link rules above), which add no
+   vertical space of their own. */
 #the-tone-poet-catalog ~ h2:not(#appendices ~ h2) {
   margin-top: 1.5em;
 }
@@ -910,6 +946,9 @@ img {
   #email-button,
   #toc-menu { display: none; }
   .title-logo { display: none; }
+  /* The inline back-to-top links are screen navigation — the printout
+     has its own TOC and no need for them. */
+  .top-link { display: none; }
   h2::before { background: #000; }
   /* The print copy of the TOC: the inline #TOC section (kept by
      build.sh's post-step, hidden on screen) prints where it sits —
