@@ -59,7 +59,7 @@ id="complete-tone-poet-catalog-notes"><?xml version="1.0" encoding="UTF-8"?>
 </svg> Complete Tone Poet Catalog Notes</h1>
 <h3 id="january-2027-185-titles">8 January 2027, 185 titles</h3>
 <p>by Dean Wette, © 2019-2027<br />
-Revision: <span class="beta-marker">[beta]</span> 29 December 2026<br />
+<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 29 December 2026, build 27</span><br />
 Please do not redistribute without explicit permission from the
 author.</p>
 <details class="collapsible release-notes" open><summary>Release notes for this edition</summary>
@@ -2097,12 +2097,14 @@ year</a></li>
     // with the URL the reader is actually using (live site, test
     // site, or local review copy) pinned below it, so if a prototype
     // URL ever escapes to the wild, the sender's mail tells us which
-    // build they saw; under the URL, a date and time line (the
-    // maintainer's request, 30 Dec 2026) stamped when the button is
-    // clicked — in Chicago time (America/Chicago, the author's zone:
-    // CDT in summer, CST in winter, via the browser's Intl), so the
-    // stamp reads in the author's own clock regardless of where the
-    // reader is. The leading blank lines matter: mail clients drop
+    // build they saw; under the URL come two stamped lines (the
+    // maintainer's requests, 30 Dec 2026): first the colophon's
+    // revision line verbatim — build.sh stamps it with the build
+    // number and wraps it in .revision-line — then a date and time
+    // line in Chicago time (America/Chicago, the author's zone: CDT in
+    // summer, CST in winter, via the browser's Intl), stamped when the
+    // button is clicked, so the stamp reads in the author's own clock
+    // regardless of where the reader is. The leading blank lines matter: mail clients drop
     // the cursor at the START of the body (the maintainer's 28 Dec
     // test), so the writer can type immediately — the insert never
     // sits at the cursor forcing a Return first. The handler rebuilds
@@ -2136,8 +2138,15 @@ year</a></li>
             "\r\n\r\n--- Please write your message above. Don't " +
             "delete anything below ---\r\n\r\n" +
             window.location.href +
-            "\r\n" + stamp() +
             "\r\n";
+          // The colophon's revision line — with its build number —
+          // verbatim, before the time stamp (the maintainer's
+          // 30 Dec 2026 ordering). build.sh wraps the line in
+          // .revision-line; if it's missing (a no-build-number build),
+          // the line is simply skipped.
+          var rev = document.querySelector(".revision-line");
+          if (rev) body += rev.textContent + "\r\n";
+          body += stamp() + "\r\n";
           a.setAttribute(
             "href",
             base +
