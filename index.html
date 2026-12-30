@@ -1965,9 +1965,10 @@ year</a></li>
     // viewers that never run scripts (iOS Files/Quick Look). The
     // script adds only the polish: .ready reveals the separator and
     // the action items (JS-only features — no dead buttons without
-    // JS), the top row and the TOC entries smooth-scroll to their
-    // destinations (the anchors' plain jumps are the no-JS fallback;
-    // reduced motion gets the instant jump), and the menu closes after
+    // JS), the top row, the TOC entries, and the inline "↑ Top"
+    // heading links smooth-scroll to their destinations (the anchors'
+    // plain jumps are the no-JS fallback; reduced motion gets the
+    // instant jump), and the menu closes after
     // following a link, choosing an action, or clicking outside.
     // Following a TOC link also expands the section it introduces when
     // that section is a closed <details> (the appendix description +
@@ -2001,6 +2002,26 @@ year</a></li>
       // JS the plain anchors still work as instant jumps.
       panel.addEventListener("click", function (e) {
         var link = e.target.closest("a");
+        if (!link || !link.hash) return;
+        var target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        e.preventDefault();
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        target.scrollIntoView({
+          behavior: reduce.matches ? "auto" : "smooth",
+          block: "start",
+        });
+        history.replaceState(null, "", link.hash);
+      });
+
+      // The inline "↑ Top" links inside the catalog category headings
+      // glide too (same trial, extended 30 Dec 2026): same intercept,
+      // same reduced-motion rule, same replaceState hash update. The
+      // title's scroll-margin-top clamps the landing to the document
+      // top, exactly like the menu's Top item. No-JS: plain instant
+      // anchors as before.
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest("a.top-link");
         if (!link || !link.hash) return;
         var target = document.getElementById(link.hash.slice(1));
         if (!target) return;
