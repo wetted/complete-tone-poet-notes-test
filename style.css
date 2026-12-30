@@ -199,25 +199,24 @@ h2::before {
 
 /* Inline back-to-top links in the catalog category headings — source
    repo issue #4, restored 29 Dec 2026 in the maintainer's new form:
-   inside the heading itself, at its right end, sitting on the blue
-   rule (insert-toc.lua appends the link to the four category h2s; the
-   standalone end-of-section links it replaces were removed 28 Dec
-   2026). Flex applies only to headings that carry a link, so every
-   other heading keeps its plain inline layout; the oval and the
-   heading text stay baseline-aligned exactly as before, while the
-   link drops to the heading's bottom — the blue line. Browsers
-   without :has() simply show the link as plain inline text after the
-   heading. */
+   inside the heading itself, at its right end (insert-toc.lua appends
+   the link to the four category h2s; the standalone end-of-section
+   links it replaces were removed 28 Dec 2026). Flex applies only to
+   headings that carry a link, so every other heading keeps its plain
+   inline layout. The oval, the heading text and the link all share one
+   baseline — the link reads as small plain text beside the heading,
+   not as part of it (the maintainer's call, 29 Dec 2026: baseline with
+   the header, not dropped onto the blue rule). Browsers without :has()
+   simply show the link as plain inline text after the heading. */
 h2:has(.top-link) {
   display: flex;
   align-items: baseline;
 }
 
 .top-link {
-  margin-left: auto;     /* push the link to the heading's right edge */
-  align-self: flex-end;  /* ...and settle it onto the blue rule */
+  margin-left: auto;    /* push the link to the heading's right edge */
   font-family: var(--font-heading);
-  font-size: 0.55em;     /* ≈ the old standalone link's size at body scale */
+  font-size: 0.5em;     /* small plain text beside the heading */
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--muted);
