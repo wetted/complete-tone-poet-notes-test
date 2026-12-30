@@ -216,8 +216,11 @@ h2:has(.top-link) {
 .top-link {
   margin-left: auto;    /* push the link to the heading's right edge */
   font-family: var(--font-heading);
-  font-size: 0.55em;    /* small plain text beside the heading */
-  font-weight: 700;     /* bold, per the maintainer's 29 Dec 2026 tweak */
+  font-size: 0.65em;    /* ≈16px — readable, but well under the
+                           heading's own 24.8px (maintainer's dial,
+                           29 Dec 2026) */
+  font-weight: 700;     /* bold, but the heading stays bigger and
+                           heavier overall */
   letter-spacing: 0.02em;
   color: var(--muted);
   text-decoration: none;
