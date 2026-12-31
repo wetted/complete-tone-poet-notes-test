@@ -545,6 +545,20 @@ h4 {
   color: var(--link);
 }
 
+/* Defensive restatement: the action items (print, theme, Email) stay
+   plain no matter what — same specificity as the level-1 rule above
+   but later in the file, so it wins any tie; the :not() exclusion
+   above already keeps that rule off this list. (The maintainer's
+   30 Dec 2026 report of "Email still bold" traced to a cached
+   style.css, not the selector — this makes the plainness explicit
+   anyway.) */
+#toc-menu .toc-menu-panel > ul.toc-menu-actions > li > a,
+#toc-menu .toc-menu-panel > ul.toc-menu-actions > li > button {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1em;
+}
+
 /* The Appendices fold inside the panel (the moved list carries it):
    the summary stands in for the top-level entry — heading font in link
    blue — and its sublist stays plain: the generic collapsible-panel
@@ -620,12 +634,20 @@ h4 {
 /* The two section separators: one under the "↑ Top" row (always
    visible — both its neighbors, the Top row and the TOC clone, work
    without JS), one between the TOC clone and the action items below
-   (JS-gated with the actions, see above). */
+   (JS-gated with the actions, see above). 2px and tighter margins at
+   the maintainer's 30 Dec 2026 follow-up: the 1px line read as barely
+   visible, and the surrounding space felt too airy. The first-row
+   margin reset below keeps the lists from reopening the gap. */
 #toc-menu .toc-menu-sep,
 #toc-menu .toc-menu-sep-top {
   border: none;
-  border-top: 1px solid var(--line);
-  margin: 0.6rem 0 0.4rem;
+  border-top: 2px solid var(--line);
+  margin: 0.35rem 0 0.25rem;
+}
+
+#toc-menu .toc-menu-sep-top + ul > li:first-child,
+#toc-menu .toc-menu-sep + .toc-menu-actions > li:first-child {
+  margin-top: 0;
 }
 
 /* Action items mirroring the three fixed top-right buttons: full-row
