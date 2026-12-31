@@ -59,7 +59,7 @@ id="complete-tone-poet-catalog-notes"><?xml version="1.0" encoding="UTF-8"?>
 </svg> Complete Tone Poet Catalog Notes</h1>
 <h3 id="january-2027-185-titles">8 January 2027, 185 titles</h3>
 <p>by Dean Wette, © 2019-2027<br />
-<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 29 December 2026, build 33</span><br />
+<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 29 December 2026, build 34</span><br />
 Please do not redistribute without explicit permission from the
 author.</p>
 <details class="collapsible release-notes" open><summary>Release notes for this edition</summary>
@@ -2056,6 +2056,28 @@ year</a></li>
           block: "start",
         });
         history.replaceState(null, "", link.hash);
+      });
+
+      // A plain fragment link clicked while a menu/Top glide is still
+      // running: the browser's instant jump lands correctly, but the
+      // stale smooth-scroll animation keeps pulling and OVERRIDES the
+      // jump — the page settles at the glide's old target while the URL
+      // shows the new one (found via headless probe, 30 Dec 2026; this
+      // is what made the back button feel flaky: the wrong landing made
+      // the next back restore to a place that "did nothing"). Re-assert
+      // the clicked target one frame after the default jump — an instant
+      // scrollIntoView cancels the running smooth animation, and it is a
+      // no-op when no glide is running. Menu and top-link clicks are
+      // skipped (their own handlers run; a new glide supersedes the old).
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest("a");
+        if (!link || !link.hash) return;
+        if (link.closest("#toc-menu") || link.classList.contains("top-link")) return;
+        var target = document.getElementById(link.hash.slice(1));
+        if (!target) return;
+        requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+        });
       });
 
       // Selecting a TOC entry also expands the section it introduces:
