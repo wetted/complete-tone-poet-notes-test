@@ -59,9 +59,8 @@ id="complete-tone-poet-catalog-notes"><?xml version="1.0" encoding="UTF-8"?>
 </svg> Complete Tone Poet Catalog Notes</h1>
 <h3 id="january-2027-185-titles">8 January 2027, 185 titles</h3>
 <p>by Dean Wette, © 2019-2027<br />
-<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 30 December 2026, build 35</span><br />
-Please do not redistribute without explicit permission from the
-author.</p>
+<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 30 December 2026, build 36</span><br />
+Please do not redistribute without permission.</p>
 <details class="collapsible release-notes" open><summary>Release notes for this edition</summary>
 <p>These are the user-centric release notes for this edition. The
 complete release notes that include previous revisions are available
@@ -1852,18 +1851,23 @@ shipping and too late to change.<br />
     <div class="toc-menu-panel">
       <!-- The top row is a plain anchor: with JS it smooth-scrolls to
            the top of the page; without JS the bare "#" jump does the
-           job. build.sh copies the inline #TOC list here from the page
-           body, between it and the separator (the section stays in the
-           body, hidden on screen, as the print copy — insert-toc.lua
-           still generates it, so there is one source of truth); below
-           the separator the action items
-           mirror the three fixed top-right buttons (print, dark-mode
-           toggle, email) and are revealed by JS (.ready — they are
-           JS-only features). The theme item's label tracks the toggle
+           job. Two section separators (the maintainer's 30 Dec 2026
+           request) divide the panel into its three logical sections:
+           Top / TOC / actions. build.sh copies the inline #TOC list
+           here from the page body, between the two separators (the
+           section stays in the body, hidden on screen, as the print
+           copy — insert-toc.lua still generates it, so there is one
+           source of truth); below the second separator the action
+           items mirror the three fixed top-right buttons (print,
+           dark-mode toggle, email) and are revealed by JS (.ready —
+           they are JS-only features; the second separator is gated
+           with them, the first is not — both its neighbors work
+           without JS). The theme item's label tracks the toggle
            button's data-mode. -->
       <ul class="toc-menu-top">
         <li><a href="#" id="toc-top-item">↑ Top</a></li>
       </ul>
+      <hr class="toc-menu-sep-top" aria-hidden="true" />
       <ul>
 <li><a href="#introduction">Introduction</a></li>
 <li><a href="#the-tone-poet-catalog">The Tone Poet Catalog</a>

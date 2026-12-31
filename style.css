@@ -532,8 +532,13 @@ h4 {
   text-decoration: underline;
 }
 
-#toc-menu .toc-menu-panel > ul > li > a,
-#toc-menu .toc-menu-panel > ul > li > a:visited {
+/* Level-1 TOC entries: heading font in link blue. :not(.toc-menu-actions)
+   keeps the rule off the action items — they read as plain full-row
+   links (their own rule below); the Email anchor was inheriting this
+   bold heading look through the selector before (30 Dec 2026, the
+   maintainer's report — the buttons never matched, only the anchor). */
+#toc-menu .toc-menu-panel > ul:not(.toc-menu-actions) > li > a,
+#toc-menu .toc-menu-panel > ul:not(.toc-menu-actions) > li > a:visited {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.05em;
@@ -596,10 +601,12 @@ h4 {
   text-decoration: underline;
 }
 
-/* The separator and the action items are JS-only (the actions drive
-   print, theme, and email); hidden until the template script adds
-   .ready, so a no-JS viewer gets a working TOC menu with no dead
-   buttons. The ready rules reveal them at their natural display. */
+/* The separator before the action items and the action items
+   themselves are JS-only (the actions drive print, theme, and email);
+   hidden until the template script adds .ready, so a no-JS viewer
+   gets a working TOC menu with no dead buttons. The ready rules
+   reveal them at their natural display. (The separator under the
+   "↑ Top" row is NOT gated — both its neighbors work without JS.) */
 #toc-menu .toc-menu-sep,
 #toc-menu .toc-menu-actions {
   display: none;
@@ -610,8 +617,12 @@ h4 {
   display: block;
 }
 
-/* Separator between the TOC clone and the action items below. */
-#toc-menu .toc-menu-sep {
+/* The two section separators: one under the "↑ Top" row (always
+   visible — both its neighbors, the Top row and the TOC clone, work
+   without JS), one between the TOC clone and the action items below
+   (JS-gated with the actions, see above). */
+#toc-menu .toc-menu-sep,
+#toc-menu .toc-menu-sep-top {
   border: none;
   border-top: 1px solid var(--line);
   margin: 0.6rem 0 0.4rem;
