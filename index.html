@@ -59,7 +59,7 @@ id="complete-tone-poet-catalog-notes"><?xml version="1.0" encoding="UTF-8"?>
 </svg> Complete Tone Poet Catalog Notes</h1>
 <h3 id="january-2027-185-titles">8 January 2027, 185 titles</h3>
 <p>by Dean Wette, © 2019-2027<br />
-<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 1 January 2027, build 42</span></p>
+<span class="revision-line">Revision: <span class="beta-marker">[beta]</span> 1 January 2027, build 43</span></p>
 <details class="collapsible release-notes" open><summary>Release notes for this edition</summary>
 <p>These are the user-centric release notes for this edition. The
 complete release notes that include previous revisions are available
@@ -2108,6 +2108,19 @@ year</a></li>
             top: 0,
             behavior: reduce.matches ? "auto" : "smooth",
           });
+          // Mirror the inline "↑ Top" link's URL update (the maintainer's
+          // 1 Jan 2027 report: after a menu Top click the URL still
+          // pointed at the section picked from the TOC, and a refresh
+          // sent the page back there). replaceState to the title anchor —
+          // the same URL state the inline links produce, so a refresh
+          // stays at the top. The title heading's id is read at click
+          // time; the fallback strips the fragment entirely.
+          var title = document.querySelector("h1[id]");
+          history.replaceState(
+            null,
+            "",
+            title ? "#" + title.id : location.pathname + location.search
+          );
         });
       }
 
