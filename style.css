@@ -778,12 +778,20 @@ details.collapsible:not(.release-notes) > ul {
    none rather than the list-style shorthand, which would reset
    list-style-position back to outside. Phones get plain bullets
    instead: the oval's ~15px width eats too much of a narrow line (see
-   the 30rem block below). */
-details.collapsible:not(.release-notes) > ul {
+   the 30rem block below). The Syd Schwartz annual-guides list (31 Dec
+   2026, the maintainer's report) is the one appendix list that isn't
+   inside a collapsible fold — a plain `<ul>` right under its h2 — so
+   it gets the ovals through the heading-id sibling selector instead.
+   The selector keys off the generated heading slug: renaming that
+   heading would silently drop the bullets here (and in the 30rem
+   block below), so update both if the heading's wording changes. */
+details.collapsible:not(.release-notes) > ul,
+#syd-schwartzs-jazz-and-coffee-annual-guides + ul {
   list-style-type: none;
 }
 
-details.collapsible:not(.release-notes) > ul > li::before {
+details.collapsible:not(.release-notes) > ul > li::before,
+#syd-schwartzs-jazz-and-coffee-annual-guides + ul > li::before {
   content: "";
   display: inline-block;
   width: 0.88em;  /* 1.7:1, like h2::before */
@@ -842,11 +850,13 @@ body > details.collapsible.plain-list > ul > li::before {
      wrapped lines still resume under the bullet. (The menu panel's
      sublist keeps list-style: none — the #toc-menu ID rules outrank
      this one.) */
-  details.collapsible:not(.release-notes) > ul {
+  details.collapsible:not(.release-notes) > ul,
+  #syd-schwartzs-jazz-and-coffee-annual-guides + ul {
     list-style-type: disc;
     list-style-position: inside;
   }
-  details.collapsible:not(.release-notes) > ul > li::before {
+  details.collapsible:not(.release-notes) > ul > li::before,
+  #syd-schwartzs-jazz-and-coffee-annual-guides + ul > li::before {
     content: none;
   }
   /* ...but the Round Trip entries still need an inline bullet: the real
